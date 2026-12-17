@@ -77,6 +77,12 @@
 
         btn.addEventListener('click', function () {
             var open = panel.hidden;
+            if (typeof window.katTeamTrack === 'function') {
+                window.katTeamTrack('service_interaction', {
+                    interaction: open ? 'equipment_expand' : 'equipment_collapse',
+                    event_category: 'engagement'
+                });
+            }
             panel.hidden = !open;
             btn.setAttribute('aria-expanded', String(open));
             btn.classList.toggle('is-open', open);

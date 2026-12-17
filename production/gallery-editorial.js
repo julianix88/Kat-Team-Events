@@ -96,6 +96,12 @@
             root.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
             document.body.classList.add('gallery-lightbox-open');
+            if (typeof window.katTeamTrack === 'function') {
+                window.katTeamTrack('gallery_open', {
+                    gallery_index: currentIndex,
+                    event_category: 'engagement'
+                });
+            }
             if (btnClose) btnClose.focus();
         }
 

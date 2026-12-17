@@ -145,6 +145,14 @@
             video.src = src;
         }
         if (playBtn) playBtn.hidden = true;
+        if (typeof window.katTeamTrack === 'function') {
+            var members = getMembers();
+            var member = members[currentIndex];
+            window.katTeamTrack('artist_video_play', {
+                artist_id: member && member.id ? member.id : 'unknown',
+                event_category: 'engagement'
+            });
+        }
         var playPromise = video.play();
         if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(function () { /* autoplay may be blocked; controls remain */ });
@@ -173,6 +181,14 @@
 
         var done = function () {
             populateExpanded(index);
+            if (typeof window.katTeamTrack === 'function') {
+                var members = getMembers();
+                var member = members[index];
+                window.katTeamTrack('artist_expand', {
+                    artist_id: member && member.id ? member.id : String(index),
+                    event_category: 'engagement'
+                });
+            }
             stageEl.classList.add('artists-stage--expanded');
             expandedEl.hidden = false;
             galleryEl.setAttribute('aria-hidden', 'true');
