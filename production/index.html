@@ -307,8 +307,6 @@
             <div class="wrap">
                 <h2 class="section-title" data-i18n="reviews_title">Recomandări</h2>
                 <p class="section-lead" data-i18n="reviews_lead">Ați fost la un eveniment cu noi? O recenzie scurtă ne ajută — și pe viitorii miri să ne găsească mai ușor.</p>
-                <p id="reviewsGooglePrompt" class="reviews-google-prompt" hidden data-i18n="reviews_google_prompt">V-a plăcut evenimentul alături de KAT Team Events? Ne-ar bucura să ne împărtășiți experiența!</p>
-
                 <div id="reviewsFeatured" class="reviews-featured" hidden>
                     <h3 class="reviews-featured__heading" data-i18n="reviews_featured_title">Ce spun clienții noștri</h3>
                     <p class="reviews-featured__sub" data-i18n="reviews_featured_sub">Ultimele recomandări de pe Facebook</p>
@@ -316,9 +314,27 @@
                     <p id="reviewsFeaturedSummary" class="reviews-featured__summary"></p>
                 </div>
 
+                <aside id="reviewsGoogleBlock" class="reviews-google-block" hidden aria-labelledby="reviewsGoogleHeading">
+                    <h3 id="reviewsGoogleHeading" class="visually-hidden">Google Reviews</h3>
+                    <p class="reviews-google-block__prompt" data-i18n="reviews_google_prompt">Experiența ta contează pentru noi. Dacă ai fost alături de echipa KAT, ne-ar ajuta mult să ne lași o recenzie.</p>
+                    <a
+                        id="reviewLinkGoogle"
+                        class="reviews-cta__btn reviews-cta__btn--google reviews-google-block__btn"
+                        hidden
+                        aria-hidden="true"
+                        data-i18n-aria="reviews_fab_google_aria"
+                    >
+                        <i class="fa-brands fa-google reviews-cta__icon" aria-hidden="true"></i>
+                        <span class="reviews-cta__text">
+                            <span class="reviews-cta__label" data-i18n="reviews_google_label">Lasă o recenzie pe Google</span>
+                            <span class="reviews-cta__hint" data-i18n="reviews_google_hint">Recenzie oficială pe Google Business Profile</span>
+                        </span>
+                    </a>
+                </aside>
+
                 <div class="reviews-panel">
                     <p class="reviews-panel__invite" data-i18n="reviews_invite">Spuneți cum a fost muzica, solista, MC-ul și atmosfera serii. Câteva propoziții sunt de ajuns — vă mulțumim din suflet!</p>
-                    <div class="reviews-cta">
+                    <div class="reviews-cta reviews-cta--single">
                         <a
                             id="reviewLinkFacebook"
                             href="https://www.facebook.com/kat.team.events/reviews"
@@ -330,18 +346,6 @@
                             <span class="reviews-cta__text">
                                 <span class="reviews-cta__label" data-i18n="reviews_fb_label">Lasă o recenzie pe Facebook</span>
                                 <span class="reviews-cta__hint" data-i18n="reviews_fb_hint">Recomandări de la miri și oaspeți</span>
-                            </span>
-                        </a>
-                        <a
-                            id="reviewLinkGoogle"
-                            class="reviews-cta__btn reviews-cta__btn--google"
-                            hidden
-                            aria-hidden="true"
-                        >
-                            <i class="fa-brands fa-google reviews-cta__icon" aria-hidden="true"></i>
-                            <span class="reviews-cta__text">
-                                <span class="reviews-cta__label" data-i18n="reviews_google_label">Lasă o recenzie pe Google</span>
-                                <span class="reviews-cta__hint" data-i18n="reviews_google_hint">Ne ajută la căutări locale în România și UK</span>
                             </span>
                         </a>
                     </div>
@@ -880,10 +884,11 @@
     </footer>
 
     <a
+        id="reviewsFab"
         href="#reviews"
         class="reviews-fab"
-        data-i18n-aria="reviews_fab_aria"
-        aria-label="Recomandări și recenzii"
+        data-i18n-aria="reviews_fab_google_aria"
+        aria-label="Lasă o recenzie pe Google"
     >
         <i class="fa-solid fa-star reviews-fab__icon" aria-hidden="true"></i>
         <span class="reviews-fab__label" data-i18n="reviews_fab_label">Recenzii</span>
@@ -923,7 +928,7 @@
     <script src="nav-scroll.js?v=20260630" defer></script>
     <script src="nav-active.js?v=20260630" defer></script>
     <script src="section-reveal.js?v=20260630" defer></script>
-    <script src="lang-switcher.js?v=20261217pre" defer></script>
+    <script src="lang-switcher.js?v=20261217google" defer></script>
     <script src="meet-team-data.js?v=20260716" defer></script>
     <script src="artist-gallery.js?v=20261217m2" defer></script>
     <script src="load-desktop-motion.js?v=20261217m2" defer></script>
@@ -937,7 +942,7 @@
     <script src="gallery-editorial.js?v=20261217m2" defer></script>
     <script src="reviews-data.js?v=20260713" defer></script>
     <script src="reviews-display.js?v=20260713" defer></script>
-    <script src="reviews-config.js?v=20261217m2" defer></script>
-    <script src="reviews-links.js?v=20261217m2" defer></script>
+    <script src="reviews-config.js?v=20261217google" defer></script>
+    <script src="reviews-links.js?v=20261217google" defer></script>
 </body>
 </html>

@@ -4218,6 +4218,27 @@ body.gallery-lightbox-open .reviews-fab {
     line-height: 1.55;
     color: var(--text);
 }
+.reviews-google-block {
+    margin: 1.75rem auto 1.5rem;
+    max-width: 40rem;
+    padding: 1.5rem 1.35rem;
+    text-align: center;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(201, 162, 39, 0.28);
+    background: linear-gradient(165deg, rgba(36, 30, 22, 0.95) 0%, rgba(18, 15, 11, 0.98) 100%);
+    box-shadow: var(--shadow-soft);
+}
+.reviews-google-block__prompt {
+    margin: 0 0 1.15rem;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--text);
+}
+.reviews-google-block__btn {
+    max-width: 22rem;
+    margin: 0 auto;
+    justify-content: center;
+}
 .reviews-cta {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
