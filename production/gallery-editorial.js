@@ -43,6 +43,8 @@
                             ' src="' + escapeHtml(item.thumb) + '"' +
                             ' data-full-src="' + escapeHtml(item.full) + '"' +
                             ' alt="' + escapeHtml(alt) + '"' +
+                            ' width="640"' +
+                            ' height="480"' +
                             ' loading="lazy"' +
                             ' decoding="async"' +
                         '>' +

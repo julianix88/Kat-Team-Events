@@ -1,24 +1,51 @@
 (function () {
     'use strict';
 
-    // Update `google` with your "Ask for reviews" link from Google Business Profile
-    // (looks like https://g.page/r/XXXXX/review) when the listing is live.
-    var REVIEW_LINKS = {
-        facebook: 'https://www.facebook.com/kat.team.events/reviews',
-        google: 'https://www.google.com/maps/search/?api=1&query=Kat+Team+Events+London'
-    };
+    var FB_URL = 'https://www.facebook.com/kat.team.events/reviews';
+
+    function googleReviewUrl() {
+        var raw = window.GOOGLE_REVIEW_URL;
+        if (typeof raw !== 'string') return '';
+        return raw.trim();
+    }
 
     function applyReviewLinks() {
         var facebookLink = document.getElementById('reviewLinkFacebook');
         var googleLink = document.getElementById('reviewLinkGoogle');
+        var googlePrompt = document.getElementById('reviewsGooglePrompt');
+        var ctaRow = document.querySelector('.reviews-cta');
+        var url = googleReviewUrl();
 
-        if (facebookLink && REVIEW_LINKS.facebook) {
-            facebookLink.href = REVIEW_LINKS.facebook;
+        if (facebookLink) {
+            facebookLink.href = FB_URL;
         }
-        if (googleLink && REVIEW_LINKS.google) {
-            googleLink.href = REVIEW_LINKS.google;
+
+        if (googleLink) {
+            if (url) {
+                googleLink.href = url;
+                googleLink.removeAttribute('hidden');
+                googleLink.setAttribute('aria-hidden', 'false');
+                googleLink.target = '_blank';
+                googleLink.rel = 'noopener noreferrer';
+            } else {
+                googleLink.removeAttribute('href');
+                googleLink.setAttribute('hidden', '');
+                googleLink.setAttribute('aria-hidden', 'true');
+                googleLink.removeAttribute('target');
+            }
+        }
+
+        if (googlePrompt) {
+            if (url) googlePrompt.removeAttribute('hidden');
+            else googlePrompt.setAttribute('hidden', '');
+        }
+
+        if (ctaRow) {
+            ctaRow.classList.toggle('reviews-cta--single', !url);
         }
     }
+
+    window.KAT_applyReviewLinks = applyReviewLinks;
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', applyReviewLinks);

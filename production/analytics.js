@@ -47,7 +47,7 @@
             href.indexOf('wa.me') !== -1 ||
             href.indexOf('tel:') === 0 ||
             link.classList.contains('contact-item') ||
-            link.classList.contains('mobile-fab') ||
+            link.classList.contains('wa-fab') ||
             link.classList.contains('reviews-cta__btn')
         ) {
             track('contact_click', {
@@ -61,12 +61,6 @@
         var langBtn = e.target.closest('.lang-btn[data-lang]');
         if (langBtn) {
             track('language_change', { language: langBtn.getAttribute('data-lang') });
-        }
-    });
-
-    document.addEventListener('submit', function (e) {
-        if (e.target && e.target.id === 'scheduleBookingForm') {
-            track('booking_request_start', { form: 'schedule' });
         }
     });
 

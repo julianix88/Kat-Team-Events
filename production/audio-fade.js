@@ -4,6 +4,11 @@
     var DEFAULT_FADE_MS = 650;
     var fades = new WeakMap();
 
+    function clampVolume(value) {
+        if (!isFinite(value)) return 0;
+        return Math.min(1, Math.max(0, value));
+    }
+
     function cancelFade(audio) {
         var state = fades.get(audio);
         if (!state) return;
@@ -14,9 +19,9 @@
     function getTargetVolume(audio) {
         var stored = audio.dataset.fadeTargetVolume;
         if (stored != null && stored !== '') {
-            return parseFloat(stored);
+            return clampVolume(parseFloat(stored));
         }
-        return audio.volume;
+        return clampVolume(audio.volume);
     }
 
     function fadeAudio(audio, toVolume, options) {
@@ -26,13 +31,14 @@
 
         cancelFade(audio);
 
-        var from = audio.volume;
+        var from = clampVolume(audio.volume);
+        toVolume = clampVolume(toVolume);
         var start = performance.now();
 
         function step(now) {
             var t = Math.min(1, (now - start) / duration);
             var eased = t * (2 - t);
-            audio.volume = from + (toVolume - from) * eased;
+            audio.volume = clampVolume(from + (toVolume - from) * eased);
 
             if (t < 1) {
                 var raf = requestAnimationFrame(step);
@@ -41,7 +47,7 @@
             }
 
             fades.delete(audio);
-            audio.volume = toVolume;
+            audio.volume = clampVolume(toVolume);
             if (onComplete) onComplete();
         }
 
@@ -52,7 +58,7 @@
         options = options || {};
         if (window.KatTeamSound && !window.KatTeamSound.isEnabled()) return;
 
-        var targetVol = options.volume != null ? options.volume : getTargetVolume(audio);
+        var targetVol = clampVolume(options.volume != null ? options.volume : getTargetVolume(audio));
         audio.dataset.fadeTargetVolume = String(targetVol);
 
         cancelFade(audio);

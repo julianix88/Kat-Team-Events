@@ -112,14 +112,42 @@
 
         var videoWrap = document.getElementById('expandedVideoWrap');
         var video = document.getElementById('expandedArtistVideo');
+        var playBtn = document.getElementById('expandedVideoPlay');
+        unloadArtistVideo();
         if (member.videoSrc && videoWrap && video) {
             videoWrap.hidden = false;
-            if (video.getAttribute('src') !== member.videoSrc) {
-                video.src = member.videoSrc;
-            }
-            try { video.pause(); video.currentTime = 0; } catch (e) { /* ignore */ }
+            video.setAttribute('data-src', member.videoSrc);
+            if (member.image) video.setAttribute('poster', member.image);
+            if (playBtn) playBtn.hidden = false;
         } else if (videoWrap) {
             videoWrap.hidden = true;
+        }
+    }
+
+    function unloadArtistVideo() {
+        var video = document.getElementById('expandedArtistVideo');
+        var playBtn = document.getElementById('expandedVideoPlay');
+        if (!video) return;
+        try { video.pause(); } catch (e) { /* ignore */ }
+        video.removeAttribute('src');
+        while (video.firstChild) video.removeChild(video.firstChild);
+        try { video.load(); } catch (e2) { /* ignore */ }
+        if (playBtn) playBtn.hidden = false;
+    }
+
+    function playArtistVideo() {
+        var video = document.getElementById('expandedArtistVideo');
+        var playBtn = document.getElementById('expandedVideoPlay');
+        if (!video) return;
+        var src = video.getAttribute('data-src');
+        if (!src) return;
+        if (video.getAttribute('src') !== src) {
+            video.src = src;
+        }
+        if (playBtn) playBtn.hidden = true;
+        var playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () { /* autoplay may be blocked; controls remain */ });
         }
     }
 
@@ -175,6 +203,8 @@
         expandedEl.setAttribute('aria-hidden', 'true');
         galleryEl.removeAttribute('aria-hidden');
 
+        unloadArtistVideo();
+
         galleryEl.querySelectorAll('.artist-flip-card').forEach(function (card) {
             card.classList.remove('artist-flip-card--flipped', 'artist-flip-card--fading');
         });
@@ -204,8 +234,19 @@
 
         var prevBtn = document.getElementById('expandedPrevBtn');
         var nextBtn = document.getElementById('expandedNextBtn');
+        var playBtn = document.getElementById('expandedVideoPlay');
+        var video = document.getElementById('expandedArtistVideo');
         if (prevBtn) prevBtn.addEventListener('click', function () { switchArtist(-1); });
         if (nextBtn) nextBtn.addEventListener('click', function () { switchArtist(1); });
+        if (playBtn) playBtn.addEventListener('click', playArtistVideo);
+        if (video) {
+            video.addEventListener('play', function () {
+                if (playBtn) playBtn.hidden = true;
+            });
+            video.addEventListener('pause', function () {
+                if (playBtn && video.currentTime && !video.ended) return;
+            });
+        }
 
         document.addEventListener('keydown', function (e) {
             if (currentIndex < 0 || expandedEl.hidden) return;

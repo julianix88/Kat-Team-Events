@@ -1,55 +1,74 @@
-# Kat Team Events
+# KAT Team Events
 
-> Professional wedding and party entertainment in Romania and the United Kingdom — DJ, live singer, MC, sound and lighting as one coordinated team.
+> Echipă de entertainment din Londra: DJ, solistă live și MC pentru nunți românești, botezuri și evenimente private în UK, cu deplasări și în România.
 
-Kat Team Events is an entertainment business based in London (UK) that travels to weddings, baptisms and private parties across Romania and England. The core team: DJ Kat (15+ years experience), live singer Diana Onofrei, and MC Iulian Arama.
+KAT Team Events este un business de entertainment cu baza în Londra (25 Colindeep Lane, NW4 4SG). Nu este o orchestră sau o formație tradițională. Pachetul de bază este DJ + vocale live + MC, cu sunet și lumină profesională unde este nevoie. Instrumentiști (saxofon, pian, vioară) pot fi adăugați opțional, la cerere.
 
-## Services
+## Cine suntem
 
-- **DJ & music** — Full-evening music from emotional moments to the dance floor; requests welcome.
-- **Live singer** — Pop, blues and traditional repertoire with Diana Onofrei.
-- **MC & hosting** — Ceremony flow, announcements and guest engagement (Iulian Arama).
-- **Sound system** — Professional PA for small rooms and large halls (d&b, Dynacord, SQ5).
-- **Lights & effects** — Room lighting, smoke and CO2 effects.
-- **Band extras** — Optional instrumentalists (saxophone, piano, violin).
-- **Equipment hire** — Standalone rental of pro audio, lights and wireless mics (Shure UR4D, PSM300).
+- **DJ Kat** — DJ, peste 15 ani în industrie. Pagină: https://katteamevents.com/dj-roman-londra/
+- **Diana Onofrei** — solistă live (pop, blues, repertoriu tradițional). Pagină: https://katteamevents.com/solista-romana-londra/
+- **Iulian Arama** — MC, experiență de stand-up comedy și deschidere de concerte.
 
-## Coverage
+## Servicii
 
-| Region | Event types | Notes |
-|--------|-------------|-------|
-| Romania | Nuntă, botez, petrecere | Travel to your venue — Bucharest, Cluj, Timișoara, Iași, Suceava, Piatra Neamț, Botoșani, Constanța, Bucovina, Moldova, Dobrogea |
-| England | Weddings, parties | Travel to your venue — base in London NW4 |
+- DJ și muzică pentru întreaga seară
+- Vocale live
+- MC și prezentare
+- Sunet profesional (d&b, Dynacord, SQ5)
+- Lumină și efecte
+- Instrumentiști opțional
+- Închiriere echipament
 
-## How to book
+## Acoperire
 
-1. Check the availability calendar at https://katteamevents.com/#schedule or message on WhatsApp.
-2. Share your date, venue and event type (wedding, baptism, party).
-3. Kat Team Events confirms availability and package details by email.
-4. The full team arrives with sound, lights and performance equipment.
+- **Principal:** Londra și Anglia / UK, inclusiv evenimente pentru românii din Londra
+- **Suplimentar:** deplasări în România (nuntă, botez, petrecere)
 
-## Pricing
+## Cum se face o cerere
 
-Custom quotes per event (date, location, venue size, package). Contact for a personalised offer — no fixed public price list.
+Nu există calendar public de rezervare pe site. Disponibilitatea se verifică pe WhatsApp sau telefon: +44 7590 299765. Mesajul trebuie să includă data, tipul evenimentului, locația și numele.
+
+WhatsApp: https://wa.me/447590299765
+
+## Pagini utile
+
+- Acasă: https://katteamevents.com/
+- Nuntă românească în Londra: https://katteamevents.com/nunta-romaneasca-londra/
+- DJ român în Londra: https://katteamevents.com/dj-roman-londra/
+- Solistă română în Londra: https://katteamevents.com/solista-romana-londra/
+- Servicii (markdown): https://katteamevents.com/services.md
+- Date business (JSON): https://katteamevents.com/business.json
 
 ## Contact
 
-- **Website:** https://katteamevents.com/
-- **Phone / WhatsApp:** +44 7590 299765 (E.164: +447590299765; works from Romania and UK)
-- **Facebook:** https://www.facebook.com/kat.team.events/
-- **Instagram:** https://www.instagram.com/Kat_team_events/
-- **Reviews:** https://www.facebook.com/kat.team.events/reviews
+- Telefon / WhatsApp: +44 7590 299765
+- Facebook: https://www.facebook.com/kat.team.events/
+- Instagram: https://www.instagram.com/Kat_team_events/
+- Recenzii Facebook: https://www.facebook.com/kat.team.events/reviews
 
-## Machine-readable resources
+---
 
-- [Services detail (markdown)](https://katteamevents.com/services.md)
-- [Business data (JSON)](https://katteamevents.com/business.json)
-- [Sitemap](https://katteamevents.com/sitemap.xml)
+# KAT Team Events (English)
 
-## Languages
+> London-based entertainment team: DJ, live vocalist and MC for Romanian weddings, baptisms and private events in the UK, with travel to Romania where needed.
 
-The website is available in Romanian (ro) and English (en). Primary market keywords: DJ nunta, DJ botez, solistă, formație, MC, wedding DJ England, Romania wedding entertainment.
+KAT Team Events is an entertainment business based in London (25 Colindeep Lane, NW4 4SG). It is not a traditional live band or orchestra. The core package is DJ + live vocals + MC, with professional sound and lighting where required. Instrumentalists (saxophone, piano, violin) can be added on request.
+
+## Team
+
+- **DJ Kat** — DJ, 15+ years in music. https://katteamevents.com/dj-roman-londra/
+- **Diana Onofrei** — live vocalist (pop, blues, traditional repertoire). https://katteamevents.com/solista-romana-londra/
+- **Iulian Arama** — MC, stand-up comedy and concert-opening experience.
+
+## Coverage
+
+Primary market: London and England / UK, including Romanian community events. Additional coverage: travel to Romania.
+
+## Enquiry flow
+
+There is no public booking calendar on the website. Guests check availability on WhatsApp or by phone: +44 7590 299765.
 
 ## Last updated
 
-2026-06-11
+2026-12-17

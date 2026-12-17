@@ -3,16 +3,27 @@
   "url": "https://katteamevents.com/",
   "telephone": "+447590299765",
   "telephoneDisplay": "+44 7590 299765",
-  "category": "Wedding service",
-  "description": "Professional DJ, live singer and MC for weddings, baptisms and parties in Romania and the United Kingdom.",
+  "category": "Entertainment team",
+  "description": "London-based entertainment team for Romanian weddings and events: DJ Kat, live vocalist Diana Onofrei and MC Iulian Arama. Primary market London/UK; additional travel to Romania.",
+  "notATraditionalBand": true,
+  "team": [
+    { "name": "DJ Kat", "role": "DJ", "url": "https://katteamevents.com/dj-roman-londra/" },
+    { "name": "Diana Onofrei", "role": "Live vocalist", "url": "https://katteamevents.com/solista-romana-londra/" },
+    { "name": "Iulian Arama", "role": "MC", "url": "https://katteamevents.com/" }
+  ],
+  "enquiry": {
+    "method": "WhatsApp or phone",
+    "whatsapp": "https://wa.me/447590299765",
+    "note": "No public booking calendar on the website."
+  },
   "serviceAreas": [
+    "London, United Kingdom",
+    "England, United Kingdom",
     "Suceava, Romania",
     "Bucharest, Romania",
     "Cluj-Napoca, Romania",
     "Timișoara, Romania",
-    "Iași, Romania",
-    "London, United Kingdom",
-    "England, United Kingdom"
+    "Iași, Romania"
   ],
   "sameAs": [
     "https://www.facebook.com/kat.team.events/",
@@ -24,6 +35,12 @@
     "postalCode": "NW4 4SG",
     "addressCountry": "GB"
   },
+  "pages": [
+    "https://katteamevents.com/",
+    "https://katteamevents.com/nunta-romaneasca-londra/",
+    "https://katteamevents.com/dj-roman-londra/",
+    "https://katteamevents.com/solista-romana-londra/"
+  ],
   "googleSearchConsoleVerified": true,
-  "lastUpdated": "2026-06-21"
+  "lastUpdated": "2026-12-17"
 }

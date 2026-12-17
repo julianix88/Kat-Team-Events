@@ -68,8 +68,6 @@
             var text = getReviewText(review);
             var card = document.createElement('article');
             card.className = 'reviews-card';
-            card.setAttribute('itemscope', '');
-            card.setAttribute('itemtype', 'https://schema.org/Review');
 
             var meta = '';
             if (review.event) {
@@ -85,12 +83,10 @@
                     '<div class="reviews-card__stars" aria-label="5 stars">' + renderStars() + '</div>' +
                     '<span class="reviews-card__source"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</span>' +
                 '</div>' +
-                '<blockquote class="reviews-card__quote" itemprop="reviewBody"><p>' + escapeHtml(text) + '</p></blockquote>' +
+                '<blockquote class="reviews-card__quote"><p>' + escapeHtml(text) + '</p></blockquote>' +
                 (meta ? '<p class="reviews-card__meta">' + meta + '</p>' : '') +
                 '<footer class="reviews-card__author">' +
-                    '<cite itemprop="author" itemscope itemtype="https://schema.org/Person">' +
-                        '<span itemprop="name">' + escapeHtml(review.name) + '</span>' +
-                    '</cite>' +
+                    '<cite>' + escapeHtml(review.name) + '</cite>' +
                 '</footer>';
 
             grid.appendChild(card);
@@ -104,46 +100,13 @@
                 '</a>';
         }
 
-        injectReviewSchema(reviews);
+        removeLegacyReviewListSchema();
     }
 
-    function injectReviewSchema(reviews) {
+    /** Facebook recommendations stay visible; no JSON-LD review graph (avoids duplicate EntertainmentBusiness). */
+    function removeLegacyReviewListSchema() {
         var old = document.getElementById('reviewsListSchema');
         if (old) old.remove();
-
-        var business = document.getElementById('seoSchema');
-        var businessData = null;
-        if (business) {
-            try { businessData = JSON.parse(business.textContent); } catch (e) {}
-        }
-
-        var schemaReviews = reviews.map(function (r) {
-            return {
-                '@type': 'Review',
-                author: { '@type': 'Person', name: r.name },
-                reviewBody: getReviewText(r),
-                datePublished: r.date || undefined,
-                reviewRating: {
-                    '@type': 'Rating',
-                    ratingValue: '5',
-                    bestRating: '5'
-                }
-            };
-        });
-
-        var payload = {
-            '@context': 'https://schema.org',
-            '@type': 'EntertainmentBusiness',
-            name: (businessData && businessData.name) || 'Kat Team Events',
-            url: (businessData && businessData.url) || 'https://katteamevents.com/',
-            review: schemaReviews
-        };
-
-        var script = document.createElement('script');
-        script.type = 'application/ld+json';
-        script.id = 'reviewsListSchema';
-        script.textContent = JSON.stringify(payload);
-        document.head.appendChild(script);
     }
 
     function init() {
