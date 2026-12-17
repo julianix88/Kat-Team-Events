@@ -28,8 +28,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://kit.fontawesome.com">
     <link rel="preload" href="Images/hero-banner-poster.webp" as="image" type="image/webp" fetchpriority="high">
-    <link rel="preload" href="style.css?v=20260713" as="style">
-    <link rel="stylesheet" href="style.css?v=20260713">
+    <link rel="preload" href="style.css?v=20261217m" as="style">
+    <link rel="stylesheet" href="style.css?v=20261217m">
     <link rel="icon" href="Images/Logo.png" type="image/png">
     <link rel="shortcut icon" href="favicon.ico">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Federo&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -78,34 +78,83 @@
             <audio id="heroBackgroundAudio" loop preload="none" aria-label="Home background music">
                 <source src="audio/audio main sample 01.mp3.mp3" type="audio/mpeg">
             </audio>
-            <div class="hero-sparkles-bg welcome-sparkles" id="welcomeSparkles" aria-hidden="true"></div>
-            <div class="hero-falling-bg falling-sparks" id="fallingSparks" aria-hidden="true"></div>
-            <div class="hero-banner">
-                <video autoplay muted playsinline loop class="hero-banner-img" aria-label="Kat Team Events" preload="metadata" poster="Images/hero-banner-poster.webp" fetchpriority="high">
+
+            <div class="hero-media" aria-hidden="true">
+                <video
+                    autoplay
+                    muted
+                    playsinline
+                    loop
+                    class="hero-banner-img"
+                    aria-label="Kat Team Events"
+                    preload="metadata"
+                    poster="Images/hero-banner-poster.webp"
+                    fetchpriority="high"
+                >
                     <source src="video/hero-banner-720p.mp4" type="video/mp4">
                 </video>
+                <div class="hero-overlay"></div>
             </div>
+
             <div class="hero-content wrap">
-                <div class="hero-panel">
+                <div class="hero-copy">
+                    <div class="hero-deco" aria-hidden="true">
+                        <svg class="hero-deco__mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <g fill="none" stroke="currentColor" stroke-width="1.25">
+                                <path d="M32 6 L58 32 L32 58 L6 32 Z"/>
+                                <path d="M32 14 L50 32 L32 50 L14 32 Z" opacity="0.55"/>
+                                <path d="M32 22 L42 32 L32 42 L22 32 Z" opacity="0.35"/>
+                            </g>
+                        </svg>
+                    </div>
+
                     <h1 class="hero-title">
-                        <span class="hero-title__brand">Kat Team Events</span>
-                        <span class="hero-title__rule" aria-hidden="true"></span>
-                        <span class="hero-title__tagline" data-i18n="hero_h1">DJ, solistă și MC pentru nuntă și botez în România și Anglia</span>
+                        <span class="hero-title__brand">KAT TEAM EVENTS</span>
                     </h1>
-                    <p class="hero-meta" data-i18n="hero_meta">DJ · Solistă · MC · Nuntă &amp; Botez · România &amp; Anglia</p>
-                    <div class="hero-welcome-zone">
-                        <div class="welcome-wrap" id="welcomeWrap" aria-live="polite" aria-hidden="true">
-                            <p class="welcome-line" id="welcomeLine" data-i18n="welcomeLine">Welcome to our world</p>
-                            <p class="enjoy-line" id="enjoyLine" data-i18n="enjoyLine">Enjoy</p>
-                        </div>
-                        <p class="hero-intro" id="intro">
-                            <span data-i18n="intro1">Suntem încântați să ne cunoașteți. Kat Team Events este echipa voastră completă — DJ profesionist, solistă live și MC — pentru nuntă, botez și petrecere în România, precum și evenimente în Anglia. Muzică de la primul moment al nunții până pe ringul de dans, repertoriu pentru toate vârstele, sunet clar și lumină de sală mare. Ca trupă, cântăm, mixăm și animăm împreună; ne adaptăm stilului vostru și ținem ringul plin toată seara. Răsfoiți artiștii, galeria și ce oferim, apoi </span><a href="#contact" class="hero-intro-link" data-i18n="intro_link">luați legătura</a><span data-i18n="intro2"> — împreună construim programul serii și fiecare detaliu al sărbătorii, cu formația noastră alături de voi pas cu pas.</span>
-                        </p>
+
+                    <p class="hero-tagline" data-i18n="hero_tagline">Music • Energy • Unforgettable Moments</p>
+                    <p class="hero-services" data-i18n="hero_services">DJ • LIVE VOCALS • MC</p>
+
+                    <div class="hero-actions">
+                        <a href="#schedule" class="hero-btn hero-btn--primary" data-i18n="hero_cta_availability">CHECK AVAILABILITY</a>
+                        <a href="#gallery" class="hero-btn hero-btn--secondary" data-i18n="hero_cta_watch">WATCH THE SHOW</a>
                     </div>
                 </div>
+
                 <a href="#guide" class="hero-scroll-cue" data-i18n-aria="hero_scroll_aria" aria-label="Descoperă mai mult">
                     <span class="hero-scroll-cue__chevron" aria-hidden="true"></span>
+                    <span class="hero-scroll-cue__label" data-i18n="hero_scroll_label">Scroll</span>
                 </a>
+            </div>
+
+            <!-- SEO / crawler copy preserved (not visible in the cinematic hero) -->
+            <p class="visually-hidden" id="intro">
+                <span data-i18n="intro1">Suntem încântați să ne cunoașteți. Kat Team Events este echipa voastră completă — DJ profesionist, solistă live și MC — pentru nuntă, botez și petrecere în România, precum și evenimente în Anglia. Muzică de la primul moment al nunții până pe ringul de dans, repertoriu pentru toate vârstele, sunet clar și lumină de sală mare. Ca trupă, cântăm, mixăm și animăm împreună; ne adaptăm stilului vostru și ținem ringul plin toată seara. Răsfoiți artiștii, galeria și ce oferim, apoi </span><a href="#contact" data-i18n="intro_link">luați legătura</a><span data-i18n="intro2"> — împreună construim programul serii și fiecare detaliu al sărbătorii, cu formația noastră alături de voi pas cu pas.</span>
+            </p>
+            <p class="visually-hidden" data-i18n="hero_h1">DJ, solistă și MC pentru nuntă și botez în România și Anglia</p>
+        </section>
+
+        <section id="why-kat" class="section section--alt why-kat" aria-labelledby="whyKatHeading">
+            <div class="section-bar"></div>
+            <div class="wrap">
+                <header class="why-kat__header">
+                    <p class="why-kat__eyebrow" data-i18n="why_eyebrow">DE CE KAT?</p>
+                    <h2 id="whyKatHeading" class="why-kat__title">
+                        <span class="why-kat__title-line" data-i18n="why_title_1">Mai mult decât muzică.</span>
+                        <span class="why-kat__title-line why-kat__title-line--accent" data-i18n="why_title_2">Creăm atmosfera.</span>
+                    </h2>
+                    <div class="why-kat__divider" aria-hidden="true">
+                        <svg class="why-kat__divider-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <g fill="none" stroke="currentColor" stroke-width="1.25">
+                                <path d="M32 10 L54 32 L32 54 L10 32 Z"/>
+                                <path d="M32 18 L46 32 L32 46 L18 32 Z" opacity="0.5"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <p class="why-kat__lead" data-i18n="why_lead">De la prima melodie până la ultimul dans, Kat Team Events aduce muzică, performance live, prezentare și producție profesională într-o experiență de eveniment de neuitat.</p>
+                </header>
+
+                <div id="whyKatGrid" class="why-kat__grid" role="list"></div>
             </div>
         </section>
 
@@ -167,147 +216,69 @@
             </div>
         </section>
 
-        <section id="artists" class="section section--alt">
+        <section id="artists" class="section artists-section" aria-labelledby="artistsHeading">
             <div class="section-bar"></div>
-            <div class="wrap">
-                <h2 class="section-title" data-i18n="artists_title">Artists</h2>
-                <p class="section-lead" data-i18n="artists_lead">Meet the people behind the music and the magic.</p>
-                <div class="artist-jump" role="navigation" data-i18n-aria="jump_aria" aria-label="Jump to artist">
-                    <a href="#DJ" class="artist-link" data-artist="dj">DJ</a>
-                    <a href="#Singer" class="artist-link" data-artist="singer" data-i18n="artist_singer_btn">Singer</a>
-                    <a href="#MC" class="artist-link" data-artist="mc">MC</a>
+            <div class="wrap artists-section__inner">
+                <header class="artists-header meet-team__header">
+                    <p class="artists-eyebrow meet-team__eyebrow" data-i18n="meet_eyebrow">CUNOAȘTE ECHIPA</p>
+                    <h2 id="artistsHeading" class="artists-title meet-team__title" data-i18n="meet_title">Oamenii din spatele energiei</h2>
+                    <div class="artists-divider meet-team__divider" aria-hidden="true"></div>
+                    <p class="artists-lead meet-team__lead" data-i18n="meet_lead">O echipă profesională care aduce muzică, performance live și energie de neuitat la fiecare eveniment.</p>
+                </header>
+
+                <div id="artistsStage" class="artists-stage">
+                <!-- Initial Gallery: 3 meet-team style cards side by side -->
+                <div id="artistsGallery" class="meet-team__grid artists-gallery" role="list"></div>
+
+                <!-- Expanded Artist View: Hidden initially -->
+                <div id="artistExpandedView" class="artist-expanded" hidden>
+                    <button type="button" class="artist-expanded__back" data-i18n="artist_back_to_gallery">← Înapoi la galerie</button>
+
+                    <div class="artist-expanded__content">
+                        <!-- Left column: Photo -->
+                        <div class="artist-expanded__photo">
+                            <img id="expandedArtistPhoto" src="" alt="" width="600" height="900" loading="lazy" decoding="async">
+                        </div>
+
+                        <!-- Right column: Info + Video -->
+                        <div class="artist-expanded__info">
+                            <p class="artist-expanded__role" id="expandedArtistRole"></p>
+                            <h2 class="artist-expanded__name" id="expandedArtistName"></h2>
+                            <p class="artist-expanded__bio" id="expandedArtistBio"></p>
+
+                            <!-- Video inside right column -->
+                            <div class="artist-expanded__video-wrap" id="expandedVideoWrap" hidden>
+                                <video id="expandedArtistVideo" class="artist-expanded__video" controls playsinline preload="none" aria-label="Artist performance video"></video>
+                            </div>
+
+                            <!-- Navigation -->
+                            <nav class="artist-expanded__nav" role="navigation" aria-label="Browse artists">
+                                <button class="artist-expanded__nav-btn artist-expanded__nav-btn--prev" id="expandedPrevBtn" aria-label="Previous artist">
+                                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                                </button>
+                                <span class="artist-expanded__nav-counter" id="expandedArtistCounter">1 / 3</span>
+                                <button class="artist-expanded__nav-btn artist-expanded__nav-btn--next" id="expandedNextBtn" aria-label="Next artist">
+                                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                </button>
+                            </nav>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="artists-list">
-                <article class="artist-block" id="DJ">
-                    <div class="artist-block__media"><img src="Images/opt/artist-dj-kat.jpg" alt="DJ Kat at the decks" width="960" height="1440" loading="lazy" decoding="async" data-i18n-alt="dj_alt"></div>
-                    <div class="artist-block__text">
-                        <p class="artist-block__role" data-i18n="artist_role_dj">DJ</p>
-                        <h3 class="artist-name artist-name--dj">
-                            <span class="artist-name-djboard" aria-hidden="true">
-                                <span class="djboard-deck"><span class="djboard-vinyl"></span></span>
-                                <span class="djboard-mixer"><span class="djboard-fader"></span><span class="djboard-fader"></span><span class="djboard-fader"></span><span class="djboard-fader"></span></span>
-                                <span class="djboard-deck"><span class="djboard-vinyl"></span></span>
-                            </span>
-                            <span class="artist-name__first">DJ</span> <span class="artist-name__second">Kat</span>
-                        </h3>
-                        <p data-i18n="dj_text">DJ Kat has been in the music industry for over 15 years and has built vast experience across different events. He is the right person to take care of the music at any party so you can relax and enjoy. From emotional moments to rocking the floor, DJ Kat brings the right songs at the right moment.</p>
-                        <div class="artist-block__video-wrap">
-                            <video class="artist-block__video" data-src="video/DJ Kat.mp4" controls playsinline preload="none" aria-label="DJ Kat videoclip"></video>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="artist-block artist-block--reverse" id="Singer">
-                    <div class="artist-block__media"><img src="Images/opt/artist-diana.jpg" alt="Diana Onofrei singing" width="960" height="1440" loading="lazy" decoding="async" data-i18n-alt="diana_alt"></div>
-                    <div class="artist-block__text">
-                        <p class="artist-block__role" data-i18n="artist_role_singer">Solistă</p>
-                        <h3 class="artist-name artist-name--singer">
-                            <span class="artist-name-notes" aria-hidden="true"><span class="artist-note">♪</span><span class="artist-note">♫</span><span class="artist-note">♪</span><span class="artist-note">♫</span><span class="artist-note">♪</span></span>
-                            <span class="artist-name__first">Diana</span> <span class="artist-name__second">Onofrei</span>
-                        </h3>
-                        <p data-i18n="diana_text">Our talented female singer Diana Onofrei brings a voice that can deliver soft, sweet blues and invite your loved ones onto the dance floor—or fill the room with power and energy. From her voice, you'll feel that you can sing too.</p>
-                        <div class="artist-block__video-wrap">
-                            <video class="artist-block__video" data-src="video/Diana Onofrei.mp4" controls playsinline preload="none" aria-label="Diana Onofrei singer videoclip"></video>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="artist-block" id="MC">
-                    <div class="artist-block__media"><img src="Images/opt/artist-iulian.jpg" alt="Iulian Arama, Master of Ceremony" width="960" height="1440" loading="lazy" decoding="async" data-i18n-alt="iulian_alt"></div>
-                    <div class="artist-block__text">
-                        <p class="artist-block__role" data-i18n="artist_role_mc">MC</p>
-                        <h3 class="artist-name artist-name--mc">
-                            <span class="artist-name-mic" aria-hidden="true">
-                                <span class="mic-head"></span>
-                                <span class="mic-stem"></span>
-                                <span class="mic-base"></span>
-                            </span>
-                            <span class="artist-name__first">Iulian</span> <span class="artist-name__second">Arama</span>
-                        </h3>
-                        <p data-i18n="iulian_text">He loves to talk, to share innocent jokes, and he brings one of the most infectious, warm energies to the team. Iulian is our Master of Ceremony, with experience in stand-up comedy and opening concerts. If you feel shy or nervous, he'll put you at ease and help everyone enjoy the moment.</p>
-                        <div class="artist-block__video-wrap">
-                            <video class="artist-block__video" data-src="video/MC Iulian Arama.mp4" controls playsinline preload="none" aria-label="Iulian Arama MC videoclip"></video>
-                        </div>
-                    </div>
-                </article>
-                </div>
+                </div><!-- /#artistsStage -->
             </div>
         </section>
 
-        <section id="gallery" class="section">
+        <section id="gallery" class="section gallery-editorial" aria-labelledby="galleryHeading">
             <div class="section-bar"></div>
-            <div class="wrap">
-                <h2 class="section-title" data-i18n="gallery_title">Gallery</h2>
-                <p class="section-lead section-lead--gallery">
-                    <span class="gallery-lead-emphasis" data-i18n="gallery_lead_emphasis">Momente de la nunți reale</span>
-                    <span data-i18n="gallery_lead"> — imagini din evenimente reale, cu miri și oaspeții lor în prim-plan.</span>
-                </p>
-                
-                <!-- Gallery Section 1 -->
-                <div class="gallery-section">
-                    <h3 class="gallery-section__title" data-typing-text="LIVE PERFORMANCES"><span class="typing-text"></span><span class="typing-cursor">|</span></h3>
-                    <div class="gallery-carousel" data-gallery="1">
-                        <div class="gallery-carousel__container">
-                            <div class="gallery-carousel__stack">
-                                <div class="gallery-carousel__track">
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-1.webp" alt="Gallery image 1" loading="lazy" data-full-src="Images/Gallery/medium/Image 1.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-2.webp" alt="Gallery image 2" loading="lazy" data-full-src="Images/Gallery/medium/Image 2.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-3.webp" alt="Gallery image 3" loading="lazy" data-full-src="Images/Gallery/medium/Image 3.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-4.webp" alt="Gallery image 4" loading="lazy" data-full-src="Images/Gallery/medium/Image 4.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-5.webp" alt="Gallery image 5" loading="lazy" data-full-src="Images/Gallery/medium/Image 5.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-6.webp" alt="Gallery image 6" loading="lazy" data-full-src="Images/Gallery/medium/Image 6.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-7.webp" alt="Gallery image 7" loading="lazy" data-full-src="Images/Gallery/medium/Image 7.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-8.webp" alt="Gallery image 8" loading="lazy" data-full-src="Images/Gallery/medium/Image 8.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-9.webp" alt="Gallery image 9" loading="lazy" data-full-src="Images/Gallery/medium/Image 9.jpg"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="gallery-carousel__btn gallery-carousel__btn--prev" aria-label="Previous image" type="button" data-gallery="1">
-                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                        </button>
-                        <button class="gallery-carousel__btn gallery-carousel__btn--next" aria-label="Next image" type="button" data-gallery="1">
-                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                        </button>
-                        <div class="gallery-carousel__counter">
-                            <span class="gallery-carousel__current">1</span>
-                            <span class="gallery-carousel__separator">/</span>
-                            <span class="gallery-carousel__total">9</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="wrap wrap--gallery">
+                <header class="gallery-editorial__header">
+                    <p class="gallery-editorial__eyebrow" data-i18n="gallery_eyebrow">MOMENTE CARE CONTEAZĂ</p>
+                    <h2 id="galleryHeading" class="gallery-editorial__title" data-i18n="gallery_title">Evenimente reale. Energie reală.</h2>
+                    <div class="gallery-editorial__divider" aria-hidden="true"></div>
+                    <p class="gallery-editorial__lead" data-i18n="gallery_lead_new">O privire asupra atmosferei, oamenilor și momentelor de neuitat create de Kat Team Events.</p>
+                </header>
 
-                <!-- Gallery Section 2 -->
-                <div class="gallery-section">
-                    <h3 class="gallery-section__title" data-typing-text="SPECIAL MOMENTS"><span class="typing-text"></span><span class="typing-cursor">|</span></h3>
-                    <div class="gallery-carousel" data-gallery="2">
-                        <div class="gallery-carousel__container">
-                            <div class="gallery-carousel__stack">
-                                <div class="gallery-carousel__track">
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-10.webp" alt="Gallery image 10" loading="lazy" data-full-src="Images/Gallery/medium/Image 10.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-11.webp" alt="Gallery image 11" loading="lazy" data-full-src="Images/Gallery/medium/Image 11.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-12.webp" alt="Gallery image 12" loading="lazy" data-full-src="Images/Gallery/medium/Image 12.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-13.webp" alt="Gallery image 13" loading="lazy" data-full-src="Images/Gallery/medium/Image 13.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-14.webp" alt="Gallery image 14" loading="lazy" data-full-src="Images/Gallery/medium/Image 14.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-15.webp" alt="Gallery image 15" loading="lazy" data-full-src="Images/Gallery/medium/Image 15.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-16.webp" alt="Gallery image 16" loading="lazy" data-full-src="Images/Gallery/medium/Image 16.jpg"></div>
-                                    <div class="gallery-carousel__item"><img src="Images/Gallery/thumbs/Image-17.webp" alt="Gallery image 17" loading="lazy" data-full-src="Images/Gallery/medium/Image 17.jpg"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="gallery-carousel__btn gallery-carousel__btn--prev" aria-label="Previous image" type="button" data-gallery="2">
-                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                        </button>
-                        <button class="gallery-carousel__btn gallery-carousel__btn--next" aria-label="Next image" type="button" data-gallery="2">
-                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                        </button>
-                        <div class="gallery-carousel__counter">
-                            <span class="gallery-carousel__current">1</span>
-                            <span class="gallery-carousel__separator">/</span>
-                            <span class="gallery-carousel__total">8</span>
-                        </div>
-                    </div>
-                </div>
+                <div id="galleryMosaic" class="gallery-mosaic" role="list"></div>
             </div>
         </section>
 
@@ -361,62 +332,129 @@
             </div>
         </section>
 
-        <section id="schedule" class="section">
+        <section id="schedule" class="section schedule-section" aria-labelledby="scheduleHeading">
             <audio id="scheduleBackgroundAudio" loop preload="none" aria-label="Schedule background music">
                 <source src="audio/Schedule music.mp3" type="audio/mpeg">
             </audio>
-            <div class="section-bar"></div>
-            <div class="wrap">
-                <h2 class="section-title" data-i18n="schedule_title">Rezervă</h2>
-                <p class="section-lead" data-i18n="schedule_lead">Alegeți o dată disponibilă și trimiteți cererea de rezervare. Vă confirmăm prin email.</p>
-                <div class="schedule-panel">
-                    <ol class="schedule-steps" aria-label="Booking steps">
-                        <li class="schedule-step schedule-step--active" data-schedule-step="1">
-                            <span class="schedule-step__num" aria-hidden="true">1</span>
-                            <span class="schedule-step__text" data-i18n="schedule_step_1">Alege luna</span>
-                        </li>
-                        <li class="schedule-step" data-schedule-step="2">
-                            <span class="schedule-step__num" aria-hidden="true">2</span>
-                            <span class="schedule-step__text" data-i18n="schedule_step_2">Alege o dată liberă</span>
-                        </li>
-                        <li class="schedule-step" data-schedule-step="3">
-                            <span class="schedule-step__num" aria-hidden="true">3</span>
-                            <span class="schedule-step__text" data-i18n="schedule_step_3">Trimite cererea</span>
-                        </li>
-                    </ol>
 
-                    <div class="schedule-legend" aria-hidden="false">
-                        <span class="schedule-legend__item schedule-legend__available">
-                            <span class="schedule-legend__dot"></span>
-                            <span data-i18n="schedule_available">Disponibil</span>
-                        </span>
-                        <span class="schedule-legend__item schedule-legend__booked">
-                            <span class="schedule-legend__dot"></span>
-                            <span data-i18n="schedule_booked">Rezervat</span>
-                        </span>
-                    </div>
+            <div class="schedule-convert">
+                <div class="schedule-convert__media" aria-hidden="true">
+                    <img
+                        class="schedule-convert__img"
+                        src="Images/Gallery/thumbs/Image-16.webp"
+                        alt=""
+                        width="1000"
+                        height="667"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                </div>
+                <div class="schedule-convert__shade" aria-hidden="true"></div>
+                <div class="schedule-convert__inner wrap">
+                    <header class="schedule-convert__header">
+                        <p class="schedule-convert__eyebrow" data-i18n="schedule_eyebrow">GATA DE SĂRBĂTOARE?</p>
+                        <h2 id="scheduleHeading" class="schedule-convert__title" data-i18n="schedule_title">Hai să o facem de neuitat.</h2>
+                        <div class="schedule-convert__divider" aria-hidden="true"></div>
+                        <p class="schedule-convert__lead" data-i18n="schedule_lead">Verificați disponibilitatea pentru data evenimentului și faceți primul pas către o sărbătoare de neuitat.</p>
+                    </header>
 
-                    <div class="schedule-layout">
-                        <div class="schedule-month-list" id="scheduleMonthList" role="tablist" data-i18n-aria="schedule_months_aria" aria-label="Months"></div>
-                        <div class="schedule-calendar-wrap">
-                            <div class="schedule-calendar-view" id="scheduleCalendarView" aria-live="polite"></div>
-                        </div>
-                    </div>
-
-                    <p class="schedule-select-hint" data-i18n="schedule_select_hint">Apăsați pe o dată disponibilă pentru a o solicita. Organizatorul vă va confirma prin email.</p>
-
-                    <div class="schedule-alt">
-                        <p class="schedule-note" data-i18n="schedule_note">Contactați-ne pentru a vă asigura data. Vom confirma cât mai curând.</p>
-                        <a href="https://wa.me/447590299765" class="schedule-wa-link" target="_blank" rel="noopener noreferrer">
+                    <div class="schedule-convert__actions">
+                        <button
+                            type="button"
+                            id="scheduleOpenBtn"
+                            class="schedule-convert__cta"
+                            data-i18n="schedule_cta_primary"
+                            aria-haspopup="dialog"
+                            aria-controls="scheduleCalendarModal"
+                        >VERIFICĂ DATA</button>
+                        <p class="schedule-convert__prefer" data-i18n="schedule_prefer_talk">Preferați să vorbiți direct cu noi?</p>
+                        <a
+                            href="https://wa.me/447590299765"
+                            class="schedule-convert__wa"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
                             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                            <span data-i18n="schedule_wa_alt">Preferați WhatsApp? Scrieți-ne direct</span>
+                            <span data-i18n="schedule_wa_cta">SCRIE-NE PE WHATSAPP</span>
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Schedule booking modal -->
+        <!-- Calendar / availability modal (existing booking UI lives here) -->
+        <div
+            id="scheduleCalendarModal"
+            class="schedule-cal-modal"
+            aria-hidden="true"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="scheduleCalModalTitle"
+        >
+            <div class="schedule-cal-modal__backdrop" data-schedule-cal-close></div>
+            <div class="schedule-cal-modal__dialog" role="document">
+                <button
+                    type="button"
+                    class="schedule-cal-modal__close"
+                    data-schedule-cal-close
+                    data-i18n-aria="schedule_modal_close_aria"
+                    aria-label="Close"
+                >
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <header class="schedule-cal-modal__header">
+                    <h3 id="scheduleCalModalTitle" class="schedule-cal-modal__title" data-i18n="schedule_cal_modal_title">VERIFICĂ DATA</h3>
+                    <p class="schedule-cal-modal__lead" data-i18n="schedule_cal_modal_lead">Să vedem dacă suntem disponibili pentru evenimentul dvs.</p>
+                </header>
+                <div class="schedule-cal-modal__body">
+                    <div id="scheduleBooking" class="schedule-panel schedule-panel--modal">
+                        <ol class="schedule-steps" aria-label="Booking steps">
+                            <li class="schedule-step schedule-step--active" data-schedule-step="1">
+                                <span class="schedule-step__num" aria-hidden="true">1</span>
+                                <span class="schedule-step__text" data-i18n="schedule_step_1">Alege luna</span>
+                            </li>
+                            <li class="schedule-step" data-schedule-step="2">
+                                <span class="schedule-step__num" aria-hidden="true">2</span>
+                                <span class="schedule-step__text" data-i18n="schedule_step_2">Alege o dată liberă</span>
+                            </li>
+                            <li class="schedule-step" data-schedule-step="3">
+                                <span class="schedule-step__num" aria-hidden="true">3</span>
+                                <span class="schedule-step__text" data-i18n="schedule_step_3">Trimite cererea</span>
+                            </li>
+                        </ol>
+
+                        <p
+                            id="scheduleAvailabilityStatus"
+                            class="schedule-availability-status"
+                            hidden
+                            aria-live="polite"
+                        ></p>
+
+                        <div class="schedule-legend" aria-hidden="false">
+                            <span class="schedule-legend__item schedule-legend__available">
+                                <span class="schedule-legend__dot"></span>
+                                <span data-i18n="schedule_available">Disponibil</span>
+                            </span>
+                            <span class="schedule-legend__item schedule-legend__booked">
+                                <span class="schedule-legend__dot"></span>
+                                <span data-i18n="schedule_booked">Rezervat</span>
+                            </span>
+                        </div>
+
+                        <div class="schedule-layout">
+                            <div class="schedule-month-list" id="scheduleMonthList" role="tablist" data-i18n-aria="schedule_months_aria" aria-label="Months"></div>
+                            <div class="schedule-calendar-wrap">
+                                <div class="schedule-calendar-view" id="scheduleCalendarView" aria-live="polite"></div>
+                            </div>
+                        </div>
+
+                        <p class="schedule-select-hint" data-i18n="schedule_select_hint">Apăsați pe o dată disponibilă pentru a o solicita. Cererea nu este o rezervare confirmată — organizatorul vă confirmă prin email.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule booking form modal (opened after selecting a date) -->
         <div id="scheduleBookingModal" class="schedule-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
             <div class="schedule-modal__backdrop"></div>
             <div class="schedule-modal__box">
@@ -551,200 +589,365 @@
             </div>
         </div>
 
-        <section id="offer" class="section section--alt">
+        <section id="offer" class="section section--alt services-section" aria-labelledby="servicesHeading">
             <div class="section-bar"></div>
             <div class="wrap">
-                <h2 class="section-title" data-i18n="offer_title">What We Offer</h2>
-                <p class="section-lead" data-i18n="offer_lead">The services we bring to your event as a band.</p>
+                <header class="services-header">
+                    <p class="services-eyebrow" data-i18n="offer_eyebrow">CE FACEM</p>
+                    <h2 id="servicesHeading" class="services-title" data-i18n="offer_title">Tot ce are nevoie evenimentul tău</h2>
+                    <div class="services-divider" aria-hidden="true"></div>
+                    <p class="services-lead" data-i18n="offer_lead">O echipă. Muzică, divertisment și producție — perfect coordonate.</p>
+                </header>
 
-                <div class="offer-tabs" role="tablist" aria-label="What we offer categories">
+                <div id="servicesGrid" class="services-grid" role="list"></div>
+
+                <div class="services-equipment-cta">
                     <button
                         type="button"
-                        class="offer-tab offer-tab--active"
-                        id="offerTabYourEvent"
-                        role="tab"
-                        aria-selected="true"
-                        aria-controls="your-event"
+                        id="offerEquipmentToggle"
+                        class="services-equipment-toggle"
+                        aria-expanded="false"
+                        aria-controls="offerEquipment"
+                        data-label-open="VEZI ECHIPAMENTUL TEHNIC"
+                        data-label-close="ASCUNDE ECHIPAMENTUL TEHNIC"
                     >
-                        <span data-i18n="offer_tab_event">Your Event</span>
-                    </button>
-                    <button
-                        type="button"
-                        class="offer-tab"
-                        id="offerTabEquipment"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="equipment"
-                    >
-                        <span data-i18n="offer_tab_equipment">Inchirere Echipament</span>
+                        <span class="services-equipment-toggle__label" data-i18n="offer_view_equipment">VEZI ECHIPAMENTUL TEHNIC</span>
+                        <i class="fa-solid fa-chevron-down services-equipment-toggle__chevron" aria-hidden="true"></i>
                     </button>
                 </div>
 
-                <div class="offer-sections">
-                    <section
-                        id="your-event"
-                        class="offer-subsection offer-subsection--event"
-                        role="tabpanel"
-                        aria-labelledby="offerTabYourEvent"
-                    >
-                        <h3 class="offer-subsection__title" data-i18n="offer_tab_event">Your Event</h3>
-                        <div class="offer-grid">
-                            <article class="offer-card offer-card--dj" id="offerCardDj">
-                                <div class="offer-card__media">
-                                    <img src="Images/opt/offer-dj.jpg" alt="" class="offer-card__photo" width="720" height="480" loading="lazy" decoding="async">
-                                    <span class="offer-card__icon" aria-hidden="true"><i class="fa-solid fa-compact-disc"></i></span>
-                                </div>
-                                <h3 class="offer-card__title" data-i18n="offer_s1_title">DJ &amp; Music</h3>
-                                <p class="offer-card__text" data-i18n="offer_s1_desc">We take care of the music from start to finish—from emotional moments to the dance floor. We listen to your requests and bring the right songs at the right time.</p>
-                            </article>
-                            <article class="offer-card offer-card--singer" id="offerCardSinger">
-                                <div class="offer-card__media">
-                                    <img src="Images/opt/offer-solista.jpg" alt="" class="offer-card__photo" width="720" height="480" loading="lazy" decoding="async">
-                                    <span class="offer-card__icon" aria-hidden="true"><i class="fa-solid fa-microphone"></i></span>
-                                </div>
-                                <h3 class="offer-card__title" data-i18n="offer_s2_title">Live Singer</h3>
-                                <p class="offer-card__text" data-i18n="offer_s2_desc">Our female singer delivers a diverse repertoire—pop, blues and traditional—with a voice that fills the room and gets everyone on the dance floor.</p>
-                            </article>
-                            <article class="offer-card offer-card--mc" id="offerCardMc">
-                                <div class="offer-card__media">
-                                    <img src="Images/opt/offer-mc.jpg" alt="" class="offer-card__photo" width="720" height="480" loading="lazy" decoding="async">
-                                    <span class="offer-card__icon" aria-hidden="true"><i class="fa-solid fa-bullhorn"></i></span>
-                                </div>
-                                <h3 class="offer-card__title" data-i18n="offer_s3_title">MC &amp; Hosting</h3>
-                                <p class="offer-card__text" data-i18n="offer_s3_desc">Our Master of Ceremony keeps the flow of your event smooth, announces moments, shares the right words and helps every guest feel welcome and involved.</p>
-                            </article>
-                            <article class="offer-card offer-card--sound" id="offerCardSound">
-                                <div class="offer-card__media">
-                                    <img src="Images/opt/offer-sound.jpg" alt="" class="offer-card__photo" width="720" height="482" loading="lazy" decoding="async">
-                                    <span class="offer-card__icon" aria-hidden="true"><i class="fa-solid fa-volume-high"></i></span>
-                                </div>
-                                <h3 class="offer-card__title" data-i18n="offer_s4_title">Sound System</h3>
-                                <p class="offer-card__text" data-i18n="offer_s4_desc">Professional sound that works in small rooms or large halls, so every word and note is heard clearly wherever your guests are.</p>
-                            </article>
-                            <article class="offer-card offer-card--lights" id="offerCardLights">
-                                <div class="offer-card__media">
-                                    <img src="Images/opt/offer-lights.jpg" alt="" class="offer-card__photo" width="720" height="480" loading="lazy" decoding="async">
-                                    <span class="offer-card__icon" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
-                                </div>
-                                <h3 class="offer-card__title" data-i18n="offer_s5_title">Lights &amp; Effects</h3>
-                                <p class="offer-card__text" data-i18n="offer_s5_desc">Lighting that brings colour and life to the space, plus smoke and CO2 effects to create atmosphere and get everyone dancing.</p>
-                            </article>
-                            <article class="offer-card offer-card--extras" id="offerCardExtras">
-                                <div class="offer-card__media">
-                                    <img src="Images/opt/offer-formatie.jpg" alt="" class="offer-card__photo" width="720" height="480" loading="lazy" decoding="async">
-                                    <span class="offer-card__icon" aria-hidden="true"><i class="fa-solid fa-guitar"></i></span>
-                                </div>
-                                <h3 class="offer-card__title" data-i18n="offer_s6_title">Extras</h3>
-                                <p class="offer-card__text" data-i18n="offer_s6_desc">We can add instrumentalists—saxophone, piano, violin to bring you live music at your event and make it complete.</p>
-                            </article>
-                        </div>
-                    </section>
-
-                    <section
-                        id="equipment"
-                        class="offer-subsection offer-subsection--equipment"
-                        role="tabpanel"
-                        aria-labelledby="offerTabEquipment"
-                        hidden
-                    >
-                        <h3 class="offer-subsection__title" data-i18n="offer_tab_equipment">Inchirere Echipament</h3>
-                        <p class="offer-subsection__lead" data-i18n="offer_equipment_lead">
-                            Sisteme audio D&amp;b Y10P, VG subs, M4 monitoare, E9, mixere Dynacord și SQ5, microfoane Shure UR4D cu capsule Beta 58, monitoare in-ear Shure PSM300, schele lumini, cortine LED, mașini de fum vertical și hazere.
-                        </p>
-                        <div class="offer-grid">
-                            <article class="offer-card offer-card--equipment-sound">
-                                <div class="offer-card__media offer-card__media--icon">
-                                    <span class="offer-card__icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>
-                                </div>
-                                <h3 class="offer-card__title" data-i18n="offer_equipment_s1_title">Sistem audio profesional</h3>
-                                <p class="offer-card__text" data-i18n="offer_equipment_s1_desc">Boxe D&amp;b, VG subs, monitoare M4 și E9, plus mixere Dynacord și SQ5, configurate în funcție de dimensiunea și acustica locației.</p>
-                            </article>
-                            <article class="offer-card offer-card--equipment-lights">
-                                <div class="offer-card__media offer-card__media--icon">
-                                    <span class="offer-card__icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
-                                </div>
-                                <h3 class="offer-card__title" data-i18n="offer_equipment_s2_title">Lumini &amp; efecte</h3>
-                                <p class="offer-card__text" data-i18n="offer_equipment_s2_desc">Schele lumini, cortine LED, proiectoare și efecte speciale cu mașini de fum vertical și hazere pentru un show complet.</p>
-                            </article>
-                            <article class="offer-card offer-card--equipment-mics">
-                                <div class="offer-card__media offer-card__media--icon">
-                                    <span class="offer-card__icon" aria-hidden="true"><i class="fa-solid fa-microphone-lines"></i></span>
-                                </div>
-                                <h3 class="offer-card__title" data-i18n="offer_equipment_s3_title">Microfoane &amp; monitorizare</h3>
-                                <p class="offer-card__text" data-i18n="offer_equipment_s3_desc">Microfoane wireless Shure UR4D cu capsule Beta 58 și monitoare in-ear Shure PSM300 pentru artiști, prezentatori și momente live.</p>
-                            </article>
-                        </div>
-                    </section>
-                </div>
-            </div>
-        </section>
-
-        <section id="faq" class="section section--alt">
-            <div class="section-bar"></div>
-            <div class="wrap">
-                <h2 class="section-title" data-i18n="faq_title">Întrebări frecvente</h2>
-                <p class="section-lead" data-i18n="faq_lead">Răspunsuri rapide despre zonele în care lucrăm și cum ne puteți contacta.</p>
-                <div class="faq-list">
-                    <article class="faq-item">
-                        <h3 class="faq-item__q" data-i18n="faq_q1">Lucrați la nunți și botezuri în România?</h3>
-                        <p class="faq-item__a" data-i18n="faq_a1">Da. Ne deplasăm la evenimente în România — nuntă, botez și petrecere — cu DJ, solistă live, MC, sunet și lumină profesională, adaptate locației voastre.</p>
-                    </article>
-                    <article class="faq-item">
-                        <h3 class="faq-item__q" data-i18n="faq_q2">Lucrați și în UK / Anglia?</h3>
-                        <p class="faq-item__a" data-i18n="faq_a2">Da. Suntem disponibili pentru nunți și evenimente în Anglia, cu aceeași echipă completă și echipament profesional.</p>
-                    </article>
-                    <article class="faq-item">
-                        <h3 class="faq-item__q" data-i18n="faq_q3">Cum vă contactez din România fără număr local?</h3>
-                        <p class="faq-item__a" data-i18n="faq_a3">Ne puteți suna sau scrie pe WhatsApp la +44 7590 299765 — funcționează pentru apeluri și mesaje internaționale din România sau UK.</p>
-                    </article>
-                    <article class="faq-item">
-                        <h3 class="faq-item__q" data-i18n="faq_q4">Ce include pachetul Kat Team Events?</h3>
-                        <p class="faq-item__a" data-i18n="faq_a4">DJ și muzică pentru întreaga seară, solistă live, MC, sunet profesional, lumină și efecte — plus opțiuni de formație și instrumentiști la cerere.</p>
-                    </article>
-                    <article class="faq-item">
-                        <h3 class="faq-item__q" data-i18n="faq_q5">Cum rezervăm pentru data nunții sau a botezului?</h3>
-                        <p class="faq-item__a" data-i18n="faq_a5">Alegeți o dată disponibilă în calendarul de rezervări de pe site sau contactați-ne pe WhatsApp / telefon (+44 7590 299765). Confirmăm disponibilitatea și detaliile prin email.</p>
-                    </article>
-                    <article class="faq-item">
-                        <h3 class="faq-item__q" data-i18n="faq_q6">Oferiți DJ și solistă la același eveniment?</h3>
-                        <p class="faq-item__a" data-i18n="faq_a6">Da. Kat Team Events este o echipă integrată: DJ Kat, solista Diana Onofrei și MC-ul Iulian Arama lucrează împreună — muzică mixată, momente live și prezentare coordonată.</p>
-                    </article>
-                    <article class="faq-item">
-                        <h3 class="faq-item__q" data-i18n="faq_q7">Ce echipament aduceți la locație?</h3>
-                        <p class="faq-item__a" data-i18n="faq_a7">Sunet profesional (sisteme d&b, mixere Dynacord și SQ5), lumină și efecte, microfoane wireless Shure — plus opțiune de închiriere echipament pentru săli mari.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section">
-            <div class="section-bar"></div>
-            <div class="wrap">
-                <h2 class="section-title" data-i18n="contact_title">Contact</h2>
-                <p class="section-lead contact-intro" data-i18n="contact_intro">Luați legătura din România sau UK — abia așteptăm să creăm amintiri împreună.</p>
-                <div class="contact-layout">
-                    <div class="contact-card">
-                        <h3 class="contact-card__title" data-i18n="contact_reach">Contactați-ne</h3>
-                        <p class="contact-card__note" data-i18n="contact_phone_note">Telefon și WhatsApp (+44) — disponibil din România și UK.</p>
-                        <a href="https://www.facebook.com/kat.team.events/?locale=en_GB" target="_blank" rel="noopener noreferrer" class="contact-item contact-item--fb"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</a>
-                        <a href="https://www.instagram.com/Kat_team_events/" target="_blank" rel="noopener noreferrer" class="contact-item contact-item--ig"><i class="fa-brands fa-square-instagram" aria-hidden="true"></i> Instagram</a>
-                        <a href="tel:+447590299765" class="contact-item contact-item--phone"><i class="fa-solid fa-square-phone" aria-hidden="true"></i> +44 7590 299765</a>
-                        <a href="https://wa.me/447590299765" class="contact-item contact-item--wa" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+                <div id="offerEquipment" class="services-equipment" hidden>
+                    <h3 class="services-equipment__title" data-i18n="offer_tab_equipment">Închiriere echipament</h3>
+                    <p class="services-equipment__lead" data-i18n="offer_equipment_lead">
+                        Sisteme audio D&amp;b Y10P, VG subs, M4 monitoare, E9, mixere Dynacord și SQ5, microfoane Shure UR4D cu capsule Beta 58, monitoare in-ear Shure PSM300, schele lumini, cortine LED, mașini de fum vertical și hazere.
+                    </p>
+                    <div class="services-equipment__grid">
+                        <article class="services-equipment__item">
+                            <h4 class="services-equipment__item-title" data-i18n="offer_equipment_s1_title">Sistem audio profesional</h4>
+                            <p class="services-equipment__item-desc" data-i18n="offer_equipment_s1_desc">Boxe D&amp;b, VG subs, monitoare M4 și E9, plus mixere Dynacord și SQ5, configurate în funcție de dimensiunea și acustica locației.</p>
+                        </article>
+                        <article class="services-equipment__item">
+                            <h4 class="services-equipment__item-title" data-i18n="offer_equipment_s2_title">Lumini &amp; efecte</h4>
+                            <p class="services-equipment__item-desc" data-i18n="offer_equipment_s2_desc">Schele lumini, cortine LED, proiectoare și efecte speciale cu mașini de fum vertical și hazere pentru un show complet.</p>
+                        </article>
+                        <article class="services-equipment__item">
+                            <h4 class="services-equipment__item-title" data-i18n="offer_equipment_s3_title">Microfoane &amp; monitorizare</h4>
+                            <p class="services-equipment__item-desc" data-i18n="offer_equipment_s3_desc">Microfoane wireless Shure UR4D cu capsule Beta 58 și monitoare in-ear Shure PSM300 pentru artiști, prezentatori și momente live.</p>
+                        </article>
                     </div>
-                    <div class="contact-regions">
-                        <div class="contact-region contact-region--ro">
-                            <h3 class="contact-region__title" data-i18n="contact_ro_title">România</h3>
-                            <p class="contact-region__text" data-i18n="contact_ro_text">Nuntă, botez și petrecere în România — ne deplasăm la locația voastră, cu muzică live, DJ, MC, sunet și lumină pentru săli mari sau evenimente private.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="where" class="section where-section" aria-labelledby="whereHeading">
+            <div class="section-bar"></div>
+            <div class="wrap wrap--where">
+                <header class="where-header">
+                    <p class="where-eyebrow" data-i18n="where_eyebrow">UNDE PERFORMĂM</p>
+                    <h2 id="whereHeading" class="where-title" data-i18n="where_title">România &amp; Regatul Unit</h2>
+                    <div class="where-divider" aria-hidden="true"></div>
+                    <p class="where-lead" data-i18n="where_lead">Aducem muzică, divertisment live și experiențe de eveniment de neuitat clienților din România și din UK.</p>
+                </header>
+
+                <div class="where-panels">
+                    <article class="where-panel where-panel--ro">
+                        <div class="where-panel__media" aria-hidden="true">
+                            <img
+                                class="where-panel__img"
+                                src="Images/Gallery/thumbs/Image-11.webp"
+                                alt=""
+                                width="1000"
+                                height="667"
+                                loading="lazy"
+                                decoding="async"
+                            >
                         </div>
-                        <div class="contact-region contact-region--uk">
-                            <h3 class="contact-region__title" data-i18n="contact_uk_title">UK / Anglia</h3>
-                            <p class="contact-region__text" data-i18n="contact_uk_text">Nunți și evenimente în Anglia. Baza noastră este în Londra (NW4) — harta de mai jos.</p>
-                            <div class="contact-map">
-                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2478.9276387229365!2d-0.23973362352491967!3d51.58788957183169!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48761127e6677df1%3A0x4c478432a38d32ca!2s25%20Colindeep%20Ln%2C%20London%20NW4%204SG!5e0!3m2!1sen!2suk!4v1736785072073!5m2!1sen!2suk" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Hartă: 25 Colindeep Lane, London NW4 4SG" data-i18n-title="map_title"></iframe>
+                        <div class="where-panel__shade" aria-hidden="true"></div>
+                        <div class="where-panel__content">
+                            <p class="where-panel__flag" aria-hidden="true">🇷🇴</p>
+                            <h3 class="where-panel__country" data-i18n="where_ro_title">România</h3>
+                            <p class="where-panel__desc" data-i18n="where_ro_desc">Ne deplasăm la locația voastră pentru nuntă, botez și petrecere — cu echipa completă.</p>
+                            <ul class="where-panel__types">
+                                <li data-i18n="where_type_weddings">Nunți</li>
+                                <li data-i18n="where_type_baptisms">Botezuri</li>
+                                <li data-i18n="where_type_private">Evenimente private</li>
+                                <li data-i18n="where_type_celebrations">Petreceri</li>
+                            </ul>
+                            <p class="where-panel__avail" data-i18n="where_ro_avail">Disponibilitate în toată România</p>
+                            <ul class="where-panel__places" aria-label="Zone în România">
+                                <li>București</li>
+                                <li>Cluj</li>
+                                <li>Timișoara</li>
+                                <li>Iași</li>
+                                <li>Suceava</li>
+                                <li>Piatra Neamț</li>
+                                <li>Botoșani</li>
+                                <li>Constanța</li>
+                                <li>Bucovina</li>
+                                <li>Moldova</li>
+                                <li>Dobrogea</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="where-panel where-panel--uk">
+                        <div class="where-panel__media" aria-hidden="true">
+                            <img
+                                class="where-panel__img"
+                                src="Images/Gallery/thumbs/Image-16.webp"
+                                alt=""
+                                width="1000"
+                                height="667"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+                        <div class="where-panel__shade" aria-hidden="true"></div>
+                        <div class="where-panel__content">
+                            <p class="where-panel__flag" aria-hidden="true">🇬🇧</p>
+                            <h3 class="where-panel__country" data-i18n="where_uk_title">Regatul Unit</h3>
+                            <p class="where-panel__desc" data-i18n="where_uk_desc">Nunți și evenimente în Anglia — baza noastră este în Londra (NW4).</p>
+                            <ul class="where-panel__types">
+                                <li data-i18n="where_type_weddings">Nunți</li>
+                                <li data-i18n="where_type_private">Evenimente private</li>
+                                <li data-i18n="where_type_romanian">Evenimente românești</li>
+                                <li data-i18n="where_type_celebrations">Petreceri</li>
+                            </ul>
+                            <p class="where-panel__avail" data-i18n="where_uk_avail">Disponibilitate în UK</p>
+                            <ul class="where-panel__places" aria-label="Zone în UK">
+                                <li data-i18n="where_uk_place_england">Anglia</li>
+                                <li data-i18n="where_uk_place_london">Londra</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="where-cta">
+                    <a href="#schedule" class="where-cta__btn" data-i18n="where_cta">VERIFICĂ DATA</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section section--alt faq-section" aria-labelledby="faqHeading">
+            <div class="section-bar"></div>
+            <div class="wrap faq-section__inner">
+                <header class="faq-header">
+                    <p class="faq-eyebrow" data-i18n="faq_eyebrow">FAQ</p>
+                    <h2 id="faqHeading" class="faq-title" data-i18n="faq_title">Întrebări frecvente</h2>
+                    <p class="faq-lead" data-i18n="faq_lead">Tot ce trebuie să știți înainte de a rezerva Kat Team Events.</p>
+                </header>
+
+                <div class="faq-list" data-faq-accordion>
+                    <div class="faq-item">
+                        <h3 class="faq-item__heading">
+                            <button
+                                type="button"
+                                class="faq-item__trigger"
+                                id="faqTrigger5"
+                                aria-expanded="false"
+                                aria-controls="faqPanel5"
+                            >
+                                <span class="faq-item__q" data-i18n="faq_q5">Cum rezervăm pentru data nunții sau a botezului?</span>
+                                <span class="faq-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-item__panel" id="faqPanel5" role="region" aria-labelledby="faqTrigger5" aria-hidden="true">
+                            <div class="faq-item__panel-inner">
+                                <p class="faq-item__a" data-i18n="faq_a5">Alegeți o dată disponibilă în calendarul de rezervări de pe site sau contactați-ne pe WhatsApp / telefon (+44 7590 299765). Confirmăm disponibilitatea și detaliile prin email.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3 class="faq-item__heading">
+                            <button
+                                type="button"
+                                class="faq-item__trigger"
+                                id="faqTrigger1"
+                                aria-expanded="false"
+                                aria-controls="faqPanel1"
+                            >
+                                <span class="faq-item__q" data-i18n="faq_q1">Lucrați la nunți și botezuri în România?</span>
+                                <span class="faq-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-item__panel" id="faqPanel1" role="region" aria-labelledby="faqTrigger1" aria-hidden="true">
+                            <div class="faq-item__panel-inner">
+                                <p class="faq-item__a" data-i18n="faq_a1">Da. Ne deplasăm la evenimente în România — nuntă, botez și petrecere — cu DJ, solistă live, MC, sunet și lumină profesională, adaptate locației voastre.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3 class="faq-item__heading">
+                            <button
+                                type="button"
+                                class="faq-item__trigger"
+                                id="faqTrigger2"
+                                aria-expanded="false"
+                                aria-controls="faqPanel2"
+                            >
+                                <span class="faq-item__q" data-i18n="faq_q2">Lucrați și în UK / Anglia?</span>
+                                <span class="faq-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-item__panel" id="faqPanel2" role="region" aria-labelledby="faqTrigger2" aria-hidden="true">
+                            <div class="faq-item__panel-inner">
+                                <p class="faq-item__a" data-i18n="faq_a2">Da. Suntem disponibili pentru nunți și evenimente în Anglia, cu aceeași echipă completă și echipament profesional.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3 class="faq-item__heading">
+                            <button
+                                type="button"
+                                class="faq-item__trigger"
+                                id="faqTrigger4"
+                                aria-expanded="false"
+                                aria-controls="faqPanel4"
+                            >
+                                <span class="faq-item__q" data-i18n="faq_q4">Ce include pachetul Kat Team Events?</span>
+                                <span class="faq-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-item__panel" id="faqPanel4" role="region" aria-labelledby="faqTrigger4" aria-hidden="true">
+                            <div class="faq-item__panel-inner">
+                                <p class="faq-item__a" data-i18n="faq_a4">DJ și muzică pentru întreaga seară, solistă live, MC, sunet profesional, lumină și efecte — plus opțiuni de formație și instrumentiști la cerere.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3 class="faq-item__heading">
+                            <button
+                                type="button"
+                                class="faq-item__trigger"
+                                id="faqTrigger6"
+                                aria-expanded="false"
+                                aria-controls="faqPanel6"
+                            >
+                                <span class="faq-item__q" data-i18n="faq_q6">Oferiți DJ și solistă la același eveniment?</span>
+                                <span class="faq-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-item__panel" id="faqPanel6" role="region" aria-labelledby="faqTrigger6" aria-hidden="true">
+                            <div class="faq-item__panel-inner">
+                                <p class="faq-item__a" data-i18n="faq_a6">Da. Kat Team Events este o echipă integrată: DJ Kat, solista Diana Onofrei și MC-ul Iulian Arama lucrează împreună — muzică mixată, momente live și prezentare coordonată.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3 class="faq-item__heading">
+                            <button
+                                type="button"
+                                class="faq-item__trigger"
+                                id="faqTrigger7"
+                                aria-expanded="false"
+                                aria-controls="faqPanel7"
+                            >
+                                <span class="faq-item__q" data-i18n="faq_q7">Ce echipament aduceți la locație?</span>
+                                <span class="faq-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-item__panel" id="faqPanel7" role="region" aria-labelledby="faqTrigger7" aria-hidden="true">
+                            <div class="faq-item__panel-inner">
+                                <p class="faq-item__a" data-i18n="faq_a7">Sunet profesional (sisteme d&b, mixere Dynacord și SQ5), lumină și efecte, microfoane wireless Shure — plus opțiune de închiriere echipament pentru săli mari.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3 class="faq-item__heading">
+                            <button
+                                type="button"
+                                class="faq-item__trigger"
+                                id="faqTrigger3"
+                                aria-expanded="false"
+                                aria-controls="faqPanel3"
+                            >
+                                <span class="faq-item__q" data-i18n="faq_q3">Cum vă contactez din România fără număr local?</span>
+                                <span class="faq-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-item__panel" id="faqPanel3" role="region" aria-labelledby="faqTrigger3" aria-hidden="true">
+                            <div class="faq-item__panel-inner">
+                                <p class="faq-item__a" data-i18n="faq_a3">Ne puteți suna sau scrie pe WhatsApp la +44 7590 299765 — funcționează pentru apeluri și mesaje internaționale din România sau UK.</p>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-section" aria-labelledby="contactHeading">
+            <div class="contact-section__media" aria-hidden="true">
+                <img
+                    class="contact-section__img"
+                    src="Images/Gallery/thumbs/Image-11.webp"
+                    alt=""
+                    width="1000"
+                    height="667"
+                    loading="lazy"
+                    decoding="async"
+                >
+            </div>
+            <div class="contact-section__shade" aria-hidden="true"></div>
+            <div class="wrap contact-section__inner">
+                <header class="contact-header">
+                    <p class="contact-eyebrow" data-i18n="contact_eyebrow">CONTACT</p>
+                    <h2 id="contactHeading" class="contact-title" data-i18n="contact_title">Hai să vorbim despre evenimentul tău</h2>
+                    <div class="contact-divider" aria-hidden="true"></div>
+                    <p class="contact-lead" data-i18n="contact_intro">Ai o dată în minte? Ne-ar face plăcere să auzim de la tine.</p>
+                </header>
+
+                <div class="contact-actions">
+                    <a
+                        href="https://wa.me/447590299765"
+                        class="contact-cta contact-cta--primary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span data-i18n="contact_cta_wa">WHATSAPP</span>
+                    </a>
+                    <a href="tel:+447590299765" class="contact-cta contact-cta--secondary">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <span data-i18n="contact_cta_call">SUNĂ-NE</span>
+                    </a>
+                </div>
+
+                <p class="contact-phone-line">
+                    <a href="tel:+447590299765">+44 7590 299765</a>
+                </p>
+
+                <div class="contact-social" aria-label="Social media">
+                    <a
+                        href="https://www.instagram.com/Kat_team_events/"
+                        class="contact-social__link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n-aria="contact_social_ig_aria"
+                        aria-label="Instagram"
+                    >
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a
+                        href="https://www.facebook.com/kat.team.events/"
+                        class="contact-social__link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n-aria="contact_social_fb_aria"
+                        aria-label="Facebook"
+                    >
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                        <span>Facebook</span>
+                    </a>
+                </div>
+
+                <p class="contact-locations" data-i18n="contact_locations">România · Regatul Unit</p>
             </div>
         </section>
 
@@ -795,19 +998,72 @@
     </main>
 
     <footer class="site-footer">
-        <div class="wrap">
-            <p class="footer-nap" itemscope itemtype="https://schema.org/EntertainmentBusiness">
-                <span itemprop="name">Kat Team Events</span>
-                <span class="footer-nap__sep" aria-hidden="true"> · </span>
-                <span data-i18n="footer_category">Servicii pentru nunți</span>
-                <span class="footer-nap__sep" aria-hidden="true"> · </span>
-                <a itemprop="telephone" href="tel:+447590299765">+44 7590 299765</a>
-                <span class="footer-nap__sep" aria-hidden="true"> · </span>
-                <a itemprop="url" href="https://katteamevents.com/">katteamevents.com</a>
-            </p>
-            <p class="footer-areas" data-i18n="footer_areas">Zone: Suceava, România · Londra, Anglia · Regatul Unit</p>
-            <p class="footer-text" data-i18n="footer_text">Kat Team Events – Making your celebration unforgettable.</p>
-            <p class="site-updated"><time datetime="2026-06-11" data-i18n="site_updated">Ultima actualizare: iunie 2026</time></p>
+        <div class="wrap site-footer__inner">
+            <div class="site-footer__grid">
+                <div class="site-footer__brand" itemscope itemtype="https://schema.org/EntertainmentBusiness">
+                    <p class="site-footer__name" itemprop="name">KAT TEAM EVENTS</p>
+                    <p class="site-footer__tagline" data-i18n="footer_tagline">DJ • LIVE VOCALS • MC</p>
+                    <p class="site-footer__places" data-i18n="footer_places">România · Regatul Unit</p>
+                    <meta itemprop="telephone" content="+44-7590-299765">
+                    <link itemprop="url" href="https://katteamevents.com/">
+                </div>
+
+                <nav class="site-footer__nav" aria-labelledby="footerNavHeading">
+                    <h3 id="footerNavHeading" class="site-footer__heading" data-i18n="footer_nav_heading">Linkuri rapide</h3>
+                    <ul class="site-footer__links">
+                        <li><a href="#home" data-i18n="footer_link_home">Acasă</a></li>
+                        <li><a href="#artists" data-i18n="footer_link_team">Echipa</a></li>
+                        <li><a href="#gallery" data-i18n="footer_link_gallery">Galerie</a></li>
+                        <li><a href="#offer" data-i18n="footer_link_services">Servicii</a></li>
+                        <li><a href="#faq" data-i18n="footer_link_faq">FAQ</a></li>
+                        <li><a href="#schedule" data-i18n="footer_link_booking">Verifică data</a></li>
+                    </ul>
+                </nav>
+
+                <div class="site-footer__contact">
+                    <h3 class="site-footer__heading" data-i18n="footer_contact_heading">Contact</h3>
+                    <ul class="site-footer__links">
+                        <li>
+                            <a href="https://wa.me/447590299765" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:+447590299765">
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                <span>+44 7590 299765</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="site-footer__bottom">
+                <p class="site-footer__copy">
+                    <span aria-hidden="true">©</span> 2026 Kat Team Events
+                </p>
+                <div class="site-footer__social">
+                    <a
+                        href="https://www.instagram.com/Kat_team_events/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n-aria="contact_social_ig_aria"
+                        aria-label="Instagram"
+                    >
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    </a>
+                    <a
+                        href="https://www.facebook.com/kat.team.events/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n-aria="contact_social_fb_aria"
+                        aria-label="Facebook"
+                    >
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
         </div>
     </footer>
 
@@ -834,7 +1090,17 @@
     </a>
 
     <div id="gallery-lightbox" class="gallery-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="View image">
+        <button type="button" class="gallery-lightbox__close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <button type="button" class="gallery-lightbox__nav gallery-lightbox__prev" aria-label="Previous image">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
         <img src="" alt="" class="gallery-lightbox__img">
+        <button type="button" class="gallery-lightbox__nav gallery-lightbox__next" aria-label="Next image">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+        <p class="gallery-lightbox__counter" aria-live="polite"></p>
     </div>
 
     <script src="sound-toggle.js?v=20260630" defer></script>
@@ -844,19 +1110,23 @@
     <script src="nav-scroll.js?v=20260630" defer></script>
     <script src="nav-active.js?v=20260630" defer></script>
     <script src="section-reveal.js?v=20260630" defer></script>
+    <script src="lang-switcher.js?v=20261205art3" defer></script>
+    <script src="meet-team-data.js?v=20260716" defer></script>
+    <script src="artist-gallery.js?v=20261205d" defer></script>
     <script src="artist-video-lazy.js?v=20260630" defer></script>
     <script src="logo-animation.js?v=20260630" defer></script>
     <script src="nav-hover.js?v=20260630" defer></script>
-    <script src="lang-switcher.js?v=20260711" defer></script>
     <script src="nav-lights.js?v=20260630" defer></script>
     <script src="welcome.js?v=20260630" defer></script>
-    <script src="artist-hover.js?v=20260630" defer></script>
     <script src="artist-name-anim.js?v=20260630" defer></script>
-    <script src="schedule.js?v=20260711" defer></script>
-    <script src="offer-dance.js?v=20260630" defer></script>
-    <script src="offer-tabs.js?v=20260630" defer></script>
-    <script src="gallery-lightbox.js?v=20260630" defer></script>
-    <script src="gallery-typing.js?v=20260630" defer></script>
+    <script src="why-kat-data.js?v=20260715" defer></script>
+    <script src="why-kat.js?v=20260715" defer></script>
+    <script src="schedule.js?v=20260930h" defer></script>
+    <script src="faq-accordion.js?v=20260930i" defer></script>
+    <script src="services-data.js?v=20260930" defer></script>
+    <script src="services.js?v=20260930" defer></script>
+    <script src="gallery-data.js?v=20260930" defer></script>
+    <script src="gallery-editorial.js?v=20260930b" defer></script>
     <script src="reviews-data.js?v=20260713" defer></script>
     <script src="reviews-display.js?v=20260713" defer></script>
     <script src="reviews-links.js?v=20260712" defer></script>
