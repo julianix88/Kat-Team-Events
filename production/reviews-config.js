@@ -9,4 +9,4 @@
  * Leave empty until the official URL is supplied.
  * Do not use a Maps search URL or another business listing.
  */
-window.GOOGLE_REVIEW_URL = '';
+window.GOOGLE_REVIEW_URL = 'https://g.page/r/CUkcfDGPhBHUEBM/review';

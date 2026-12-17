@@ -12,8 +12,8 @@
     function applyReviewLinks() {
         var facebookLink = document.getElementById('reviewLinkFacebook');
         var googleLink = document.getElementById('reviewLinkGoogle');
-        var googlePrompt = document.getElementById('reviewsGooglePrompt');
-        var ctaRow = document.querySelector('.reviews-cta');
+        var googleBlock = document.getElementById('reviewsGoogleBlock');
+        var reviewsFab = document.getElementById('reviewsFab');
         var url = googleReviewUrl();
 
         if (facebookLink) {
@@ -35,13 +35,21 @@
             }
         }
 
-        if (googlePrompt) {
-            if (url) googlePrompt.removeAttribute('hidden');
-            else googlePrompt.setAttribute('hidden', '');
+        if (googleBlock) {
+            if (url) googleBlock.removeAttribute('hidden');
+            else googleBlock.setAttribute('hidden', '');
         }
 
-        if (ctaRow) {
-            ctaRow.classList.toggle('reviews-cta--single', !url);
+        if (reviewsFab) {
+            if (url) {
+                reviewsFab.href = url;
+                reviewsFab.target = '_blank';
+                reviewsFab.rel = 'noopener noreferrer';
+            } else {
+                reviewsFab.href = '#reviews';
+                reviewsFab.removeAttribute('target');
+                reviewsFab.removeAttribute('rel');
+            }
         }
     }
 
