@@ -4,9 +4,9 @@
     var FLIP_MS = 720;
 
     var ARTIST_DEFS = [
-        { id: 'dj', bioKey: 'dj_text', roleKey: 'artist_role_dj', videoSrc: 'video/DJ Kat.mp4' },
-        { id: 'singer', bioKey: 'diana_text', roleKey: 'artist_role_singer', videoSrc: 'video/Diana Onofrei.mp4' },
-        { id: 'mc', bioKey: 'iulian_text', roleKey: 'artist_role_mc', videoSrc: 'video/MC Iulian Arama.mp4' }
+        { id: 'dj', bioKey: 'dj_text', roleKey: 'artist_role_dj', videoSrc: 'video/opt/dj-kat-720p.mp4' },
+        { id: 'singer', bioKey: 'diana_text', roleKey: 'artist_role_singer', videoSrc: 'video/opt/diana-onofrei-720p.mp4' },
+        { id: 'mc', bioKey: 'iulian_text', roleKey: 'artist_role_mc', videoSrc: 'video/opt/mc-iulian-arama-720p.mp4' }
     ];
 
     var galleryEl = null;
