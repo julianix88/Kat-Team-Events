@@ -53,3 +53,16 @@ Image-6.webp	53,8 KB
 Image-7.webp	36,2 KB
 Image-8.webp	60,1 KB
 Image-9.webp	55,9 KB
+
+--- VIDEO OPTIMIZED (production/video/optimized/, 2026-12-17) ---
+Sources kept unchanged in production/video/*.mp4 (Git LFS).
+Site references optimized copies only; lazy-load for artist clips.
+
+hero-banner-720p.mp4	7.18 MB (from 7.64 MB source; H.264 CRF 28, no audio, faststart)
+dj-kat-720p.mp4	10.05 MB (from 101.83 MB / 4K source; scale 1280x720, CRF 22)
+diana-onofrei-720p.mp4	8.96 MB (from 33.97 MB; scale 1280x720, CRF 23)
+mc-iulian-arama-720p.mp4	8.93 MB (from 28.13 MB; scale 1280x720, CRF 23)
+
+UNUSED on site (inventory only, not deleted):
+Video main 01.mp4	230.8 MB (3840x1080, same duration as legacy hero master)
+hero-promo-loop.mp4	2.22 MB (referenced in docs only)
