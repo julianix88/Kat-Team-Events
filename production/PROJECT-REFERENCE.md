@@ -22,10 +22,11 @@ Use this file with @PROJECT-REFERENCE.md when continuing work in a new chat.
 | WinSCP install | Standard paths + `%LOCALAPPDATA%\Programs\WinSCP\WinSCP.com` (winget install). |
 | Excludes | `.git/`, `.vscode/`, `scripts/`, `deploy-logs/`, `.env*`, `*.coreftp`, `Thumbs.db`, `desktop.ini`, `.well-known/`, `nc_assets/` |
 
-### Important: `Images/` vs `images/`
+### Asset paths: `production/images/`
 
-- On disk the folder may be **`images`** (lowercase). WinSCP on Windows often syncs it to the server as **`Images/`**.
-- **`index.html` uses `Images/...` in URLs** so Linux hosting (case-sensitive) matches the deployed tree.
+- The git-tracked media folder is **`images/`** (lowercase), under `production/images/`.
+- **HTML, CSS, and JS use `images/...` in URLs** so Linux hosting (case-sensitive) matches the repository tree.
+- WinSCP/FTP uploads must preserve lowercase `images/` on the server; do not rename to `Images/` unless the server tree is updated to match.
 
 ### Docs & logs
 
@@ -37,10 +38,10 @@ Use this file with @PROJECT-REFERENCE.md when continuing work in a new chat.
 | Piece | Path / behavior |
 |-------|------------------|
 | Hero background video | `video/hero-banner-720p.mp4` (~720p, short loop, faststart, no audio). |
-| Hero background poster | `Images/hero-banner-poster.webp` — `poster` + `preload="metadata"` + `fetchpriority="high"` on hero `<video>`. |
-| Hero side / promo video | `video/hero-promo-loop.mp4` + `Images/hero-promo-poster.webp`. |
-| Gallery carousel | Thumbs: `Images/Gallery/thumbs/Image-1.webp` … `Image-17.webp` (~1000px WebP). |
-| Gallery full size | Originals still under `Images/Gallery/` (e.g. `Image 1.jpg`, `Image 14.JPG`). |
+| Hero background poster | `images/hero-banner-poster.webp` — `poster` + `preload="metadata"` + `fetchpriority="high"` on hero `<video>`. |
+| Hero side / promo video | `video/hero-promo-loop.mp4` + `images/hero-promo-poster.webp`. |
+| Gallery carousel | Thumbs: `images/Gallery/thumbs/Image-1.webp` … `Image-17.webp` (~1000px WebP). |
+| Gallery full size | Medium JPEGs under `images/Gallery/medium/`; originals under `images/Gallery/` (e.g. `Image 1.jpg`, `Image 14.JPG`). |
 | Lightbox | `gallery-lightbox.js`: carousel code + click handler on `img[data-full-src]` opens `#gallery-lightbox`; Escape / backdrop closes. |
 | Audit snapshot | `media-performance-audit.txt` — original vs generated file sizes. |
 | Encoding | Done with **FFmpeg** (e.g. H.264 `-movflags +faststart`, WebP thumbs). |
@@ -59,3 +60,4 @@ Use this file with @PROJECT-REFERENCE.md when continuing work in a new chat.
 ## Security note
 
 FTP password has appeared in shell history during assisted deploys. Prefer **`.env.deploy.local`** only, and rotate the FTP password in hosting if it was ever shared in chat or logs.
+

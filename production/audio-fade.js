@@ -92,7 +92,7 @@
                 if (options.resetTime !== false) {
                     try { audio.currentTime = 0; } catch (e) {}
                 }
-                audio.volume = getTargetVolume(audio);
+                audio.volume = clampVolume(getTargetVolume(audio));
             }
         });
     }
@@ -121,3 +121,4 @@
         cancel: cancelFade
     };
 })();
+
