@@ -45,6 +45,13 @@
             var desc = pick(item.desc);
             var icon = item.icon || 'fa-star';
             var delay = (index * 0.07).toFixed(2);
+            var linkHtml = '';
+            if (item.href) {
+                var linkText = pick(item.linkLabel) || title;
+                linkHtml =
+                    '<p class="services-item__more"><a href="' + escapeHtml(item.href) + '">' +
+                    escapeHtml(linkText) + '</a></p>';
+            }
 
             return (
                 '<article class="services-item" role="listitem" style="--services-delay: ' + delay + 's">' +
@@ -53,6 +60,7 @@
                     '</div>' +
                     '<h3 class="services-item__title">' + escapeHtml(title) + '</h3>' +
                     '<p class="services-item__desc">' + escapeHtml(desc) + '</p>' +
+                    linkHtml +
                     '<span class="services-item__accent" aria-hidden="true"></span>' +
                 '</article>'
             );
