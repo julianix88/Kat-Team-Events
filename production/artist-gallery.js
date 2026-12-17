@@ -4,9 +4,9 @@
     var FLIP_MS = 720;
 
     var ARTIST_DEFS = [
-        { id: 'dj', bioKey: 'dj_text', roleKey: 'artist_role_dj', videoSrc: 'video/DJ Kat.mp4' },
-        { id: 'singer', bioKey: 'diana_text', roleKey: 'artist_role_singer', videoSrc: 'video/Diana Onofrei.mp4' },
-        { id: 'mc', bioKey: 'iulian_text', roleKey: 'artist_role_mc', videoSrc: 'video/MC Iulian Arama.mp4' }
+        { id: 'dj', bioKey: 'dj_text', roleKey: 'artist_role_dj', videoSrc: 'video/optimized/dj-kat-720p.mp4' },
+        { id: 'singer', bioKey: 'diana_text', roleKey: 'artist_role_singer', videoSrc: 'video/optimized/diana-onofrei-720p.mp4' },
+        { id: 'mc', bioKey: 'iulian_text', roleKey: 'artist_role_mc', videoSrc: 'video/optimized/mc-iulian-arama-720p.mp4' }
     ];
 
     var galleryEl = null;
@@ -14,6 +14,8 @@
     var stageEl = null;
     var currentIndex = -1;
     var isAnimating = false;
+    /** Sources already assigned to expanded video this session (HTTP cache reuse on reopen). */
+    var expandedVideoLoadedSrcs = Object.create(null);
 
     function getLang() {
         return document.documentElement.getAttribute('lang') || 'en';
@@ -135,19 +137,26 @@
         if (playBtn) playBtn.hidden = false;
     }
 
+    function attachExpandedVideoSrc(video, src) {
+        if (!video || !src) return;
+        if (video.getAttribute('src') === src) return;
+        video.src = src;
+        expandedVideoLoadedSrcs[src] = true;
+    }
+
     function playArtistVideo() {
         var video = document.getElementById('expandedArtistVideo');
         var playBtn = document.getElementById('expandedVideoPlay');
         if (!video) return;
         var src = video.getAttribute('data-src');
         if (!src) return;
-        if (video.getAttribute('src') !== src) {
-            video.src = src;
-        }
+        attachExpandedVideoSrc(video, src);
         if (playBtn) playBtn.hidden = true;
         var playPromise = video.play();
         if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(function () { /* autoplay may be blocked; controls remain */ });
+            playPromise.catch(function () {
+                if (playBtn) playBtn.hidden = false;
+            });
         }
     }
 
@@ -242,6 +251,9 @@
         if (video) {
             video.addEventListener('play', function () {
                 if (playBtn) playBtn.hidden = true;
+            });
+            video.addEventListener('error', function () {
+                if (playBtn) playBtn.hidden = false;
             });
             video.addEventListener('pause', function () {
                 if (playBtn && video.currentTime && !video.ended) return;
