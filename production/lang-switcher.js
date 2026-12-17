@@ -661,11 +661,33 @@
         setFaqSchema(lang);
     }
 
+    var HUB_PATHS = {
+        ro: {
+            wedding: '/nunta-romaneasca-londra/',
+            dj: '/dj-roman-londra/',
+            singer: '/solista-romana-londra/'
+        },
+        en: {
+            wedding: '/en/romanian-wedding-entertainment-london/',
+            dj: '/en/romanian-dj-london/',
+            singer: '/en/romanian-singer-london/'
+        }
+    };
+
+    function updateHubLinks(lang) {
+        var paths = HUB_PATHS[lang] || HUB_PATHS.ro;
+        document.querySelectorAll('[data-hub-link]').forEach(function (a) {
+            var key = a.getAttribute('data-hub-link');
+            if (key && paths[key]) a.setAttribute('href', paths[key]);
+        });
+    }
+
     function applyLanguage(lang) {
         if (!T[lang]) lang = 'ro';
         var t = T[lang];
         document.documentElement.lang = lang;
         setMeta(lang);
+        updateHubLinks(lang);
 
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
             var key = el.getAttribute('data-i18n');
