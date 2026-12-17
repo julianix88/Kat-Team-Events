@@ -1,0 +1,67 @@
+/**
+ * Meet the Team — edit short blurbs here.
+ * Photos, names and roles match the existing Artists section only.
+ * Longer bios remain on #artists / #DJ / #Singer / #MC.
+ */
+window.KAT_TEAM_MEMBERS = [
+    {
+        id: 'dj',
+        name: 'DJ Kat',
+        href: '#DJ',
+        image: 'Images/opt/artist-dj-kat.jpg',
+        imageWidth: 960,
+        imageHeight: 1440,
+        role: {
+            en: 'DJ',
+            ro: 'DJ'
+        },
+        alt: {
+            en: 'DJ Kat at the decks',
+            ro: 'DJ Kat la console'
+        },
+        blurb: {
+            en: 'Over 15 years in music. From emotional moments to the dance floor, he brings the right songs at the right moment.',
+            ro: 'Peste 15 ani în muzică. De la momente emoționante până pe ringul de dans, aduce melodiile potrivite în momentul potrivit.'
+        }
+    },
+    {
+        id: 'singer',
+        name: 'Diana Onofrei',
+        href: '#Singer',
+        image: 'Images/opt/artist-diana.jpg',
+        imageWidth: 960,
+        imageHeight: 1440,
+        role: {
+            en: 'Live Vocals',
+            ro: 'Vocale live'
+        },
+        alt: {
+            en: 'Diana Onofrei singing',
+            ro: 'Diana Onofrei cântând'
+        },
+        blurb: {
+            en: 'A voice that can deliver soft blues or fill the room with power and energy—and invite everyone onto the dance floor.',
+            ro: 'O voce care poate oferi blues lin sau umple sala cu putere și energie — și îi invită pe toți pe ringul de dans.'
+        }
+    },
+    {
+        id: 'mc',
+        name: 'Iulian Arama',
+        href: '#MC',
+        image: 'Images/opt/artist-iulian.jpg',
+        imageWidth: 960,
+        imageHeight: 1440,
+        role: {
+            en: 'MC',
+            ro: 'MC'
+        },
+        alt: {
+            en: 'Iulian Arama, Master of Ceremony',
+            ro: 'Iulian Arama, Maestru de Ceremonii'
+        },
+        blurb: {
+            en: 'Our Master of Ceremony—warm energy, stand-up experience, and a gift for putting every guest at ease.',
+            ro: 'Maestrul nostru de ceremonii — energie caldă, experiență de stand-up și talentul de a pune fiecare oaspete la largul său.'
+        }
+    }
+];
