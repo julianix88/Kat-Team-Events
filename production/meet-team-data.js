@@ -21,7 +21,7 @@ window.KAT_TEAM_MEMBERS = [
         },
         blurb: {
             en: 'Over 15 years in music. From emotional moments to the dance floor, he brings the right songs at the right moment.',
-            ro: 'Peste 15 ani în muzică. De la momente emoționante până pe ringul de dans, aduce melodiile potrivite în momentul potrivit.'
+            ro: 'Peste 25 de ani în muzică. De la momente emoționante până pe ringul de dans, aduce melodiile potrivite în momentul potrivit.'
         }
     },
     {

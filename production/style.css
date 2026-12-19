@@ -3820,6 +3820,19 @@ body.gallery-lightbox-open .reviews-fab {
 .guide-table td {
     color: var(--text-muted);
 }
+.guide-table__includes-multiline {
+    white-space: pre-line;
+    vertical-align: top;
+}
+.guide-steps__step-title {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+.guide-steps__step-body {
+    display: block;
+}
 .guide-steps {
     margin: 0;
     padding-left: 1.25rem;
