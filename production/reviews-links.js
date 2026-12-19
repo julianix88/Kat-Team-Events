@@ -12,7 +12,6 @@
     function applyReviewLinks() {
         var facebookLink = document.getElementById('reviewLinkFacebook');
         var googleLink = document.getElementById('reviewLinkGoogle');
-        var googleBlock = document.getElementById('reviewsGoogleBlock');
         var reviewsFab = document.getElementById('reviewsFab');
         var url = googleReviewUrl();
 
@@ -28,16 +27,9 @@
                 googleLink.target = '_blank';
                 googleLink.rel = 'noopener noreferrer';
             } else {
-                googleLink.removeAttribute('href');
                 googleLink.setAttribute('hidden', '');
                 googleLink.setAttribute('aria-hidden', 'true');
-                googleLink.removeAttribute('target');
             }
-        }
-
-        if (googleBlock) {
-            if (url) googleBlock.removeAttribute('hidden');
-            else googleBlock.setAttribute('hidden', '');
         }
 
         if (reviewsFab) {
