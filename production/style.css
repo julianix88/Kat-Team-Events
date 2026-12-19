@@ -601,6 +601,13 @@ body {
     overflow: hidden;
     background: #0a0908;
 }
+.hero-media picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    z-index: 0;
+}
+.hero-banner-poster,
 .hero-banner-img {
     display: block;
     width: 100%;
@@ -612,6 +619,23 @@ body {
     box-shadow: none;
     transform: none;
 }
+.hero-banner-img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+.hero-banner-img.is-playing {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-banner-img {
+        display: none;
+        opacity: 0;
+        transition: none;
+    }
+}
 .hero:hover .hero-banner-img {
     box-shadow: none;
     transform: none;
@@ -621,6 +645,7 @@ body {
 .hero-overlay {
     position: absolute;
     inset: 0;
+    z-index: 2;
     pointer-events: none;
     background:
         radial-gradient(ellipse 72% 68% at 50% 48%, rgba(8, 6, 4, 0.42) 0%, rgba(8, 6, 4, 0.18) 48%, rgba(8, 6, 4, 0.52) 100%),
@@ -4743,6 +4768,58 @@ body.gallery-lightbox-open .reviews-fab {
     outline-offset: 3px;
 }
 
+/* Hero mobile media — aligned with poster <picture> / hero-video.js (767.98px boundary) */
+@media (max-width: 767.98px) {
+    .hero {
+        align-items: stretch;
+    }
+    .hero-media {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .hero-banner-poster,
+    .hero-banner-img {
+        width: 110%;
+        max-width: none;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 40%;
+    }
+    .hero-overlay {
+        background:
+            linear-gradient(
+                180deg,
+                rgba(8, 6, 4, 0.48) 0%,
+                rgba(8, 6, 4, 0.14) 18%,
+                rgba(8, 6, 4, 0.06) 42%,
+                rgba(8, 6, 4, 0.42) 66%,
+                rgba(8, 6, 4, 0.82) 100%
+            ),
+            linear-gradient(
+                90deg,
+                rgba(8, 6, 4, 0.2) 0%,
+                transparent 14%,
+                transparent 86%,
+                rgba(8, 6, 4, 0.2) 100%
+            );
+    }
+
+    @media (max-width: 430px) {
+        .hero-banner-poster,
+        .hero-banner-img {
+            width: 114%;
+            object-position: 50% 38%;
+        }
+        .hero .hero-content {
+            padding-top: min(42vh, 20rem);
+        }
+        .hero-title__service {
+            font-size: 0.9rem;
+        }
+    }
+}
+
 @media (max-width: 768px) {
     :root {
         --header-offset: 5.35rem;
@@ -5053,39 +5130,6 @@ body.gallery-lightbox-open .reviews-fab {
     }
 
     /* Hero — content in lower third; faces visible in upper/mid frame */
-    .hero {
-        align-items: stretch;
-    }
-    .hero-media {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .hero-banner-img {
-        width: 110%;
-        max-width: none;
-        height: 100%;
-        object-fit: cover;
-        object-position: 50% 40%;
-    }
-    .hero-overlay {
-        background:
-            linear-gradient(
-                180deg,
-                rgba(8, 6, 4, 0.48) 0%,
-                rgba(8, 6, 4, 0.14) 18%,
-                rgba(8, 6, 4, 0.06) 42%,
-                rgba(8, 6, 4, 0.42) 66%,
-                rgba(8, 6, 4, 0.82) 100%
-            ),
-            linear-gradient(
-                90deg,
-                rgba(8, 6, 4, 0.2) 0%,
-                transparent 14%,
-                transparent 86%,
-                rgba(8, 6, 4, 0.2) 100%
-            );
-    }
     .hero .hero-content {
         justify-content: flex-start;
         align-items: center;
@@ -5167,16 +5211,6 @@ body.gallery-lightbox-open .reviews-fab {
         .header-inner .logo-link {
             width: 56px;
             height: 56px;
-        }
-        .hero-banner-img {
-            width: 114%;
-            object-position: 50% 38%;
-        }
-        .hero .hero-content {
-            padding-top: min(42vh, 20rem);
-        }
-        .hero-title__service {
-            font-size: 0.9rem;
         }
     }
 

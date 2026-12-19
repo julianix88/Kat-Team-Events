@@ -10,8 +10,8 @@
     <meta name="keywords" content="echipă entertainment Londra, entertainment românesc UK, DJ român Londra, solistă română Londra, MC român Londra, nuntă românească Londra, KAT Team Events">
     <meta name="geo.region" content="GB">
     <meta name="geo.placename" content="London">
-    <script src="analytics-config.js?v=20260630"></script>
-    <script src="analytics.js?v=20261217wa"></script>
+    <link rel="preload" href="images/hero-banner-poster-mobile.webp" as="image" type="image/webp" media="(max-width: 767.98px)" fetchpriority="high">
+    <link rel="preload" href="images/hero-banner-poster.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
     <link rel="canonical" href="https://katteamevents.com/" id="canonicalLink">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kat Team Events">
@@ -30,9 +30,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://kit.fontawesome.com">
-    <link rel="preload" href="images/hero-banner-poster.webp" as="image" type="image/webp" fetchpriority="high">
-    <link rel="preload" href="style.css?v=20261219rohome" as="style">
-    <link rel="stylesheet" href="style.css?v=20261219rohome">
+    <link rel="preload" href="style.css?v=20261219perf1" as="style">
+    <link rel="stylesheet" href="style.css?v=20261219perf1">
     <link rel="icon" href="images/Logo.png" type="image/png">
     <link rel="shortcut icon" href="favicon.ico">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Federo&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -93,18 +92,28 @@
             </audio>
 
             <div class="hero-media" aria-hidden="true">
+                <picture>
+                    <source media="(max-width: 767.98px)" srcset="images/hero-banner-poster-mobile.webp" type="image/webp" width="608" height="1080">
+                    <img
+                        class="hero-banner-poster"
+                        src="images/hero-banner-poster.webp"
+                        width="1920"
+                        height="1080"
+                        alt=""
+                        decoding="async"
+                        fetchpriority="high"
+                    >
+                </picture>
                 <video
+                    class="hero-banner-img"
                     autoplay
                     muted
                     playsinline
                     loop
-                    class="hero-banner-img"
+                    preload="none"
+                    data-src="video/optimized/hero-banner-720p.mp4"
                     aria-label="Kat Team Events"
-                    preload="metadata"
-                    poster="images/hero-banner-poster.webp"
-                >
-                    <source src="video/optimized/hero-banner-720p.mp4" type="video/mp4">
-                </video>
+                ></video>
                 <div class="hero-overlay"></div>
             </div>
 
@@ -958,6 +967,9 @@ Mașini de fum verticale</td>
         <p class="gallery-lightbox__counter" aria-live="polite"></p>
     </div>
 
+    <script src="analytics-config.js?v=20260630" defer></script>
+    <script src="analytics.js?v=20261219perf1" defer></script>
+    <script src="hero-video.js?v=20261219perf1" defer></script>
     <script src="sound-toggle.js?v=20260630" defer></script>
     <script src="audio-fade.js?v=20260630" defer></script>
     <script src="hero-audio.js?v=20260630" defer></script>

@@ -1,3 +1,12 @@
+/**
+ * Loads Google Analytics after the page load event so gtag.js does not
+ * compete with LCP. The gtag stub is installed immediately when this
+ * deferred file runs, so clicks before gtag.js arrives still queue on
+ * dataLayer. page_view still fires once gtag.js loads (send_page_view).
+ *
+ * Intentional timing change: first page_view is delayed until after
+ * window load instead of running from a blocking <head> script.
+ */
 (function () {
     'use strict';
 
@@ -9,7 +18,7 @@
     id = id.trim();
 
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function () {
+    window.gtag = window.gtag || function () {
         window.dataLayer.push(arguments);
     };
     window.gtag('js', new Date());
@@ -18,10 +27,22 @@
         send_page_view: true
     });
 
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
-    document.head.appendChild(script);
+    var gtagRequested = false;
+
+    function loadGtag() {
+        if (gtagRequested) return;
+        gtagRequested = true;
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+        document.head.appendChild(script);
+    }
+
+    if (document.readyState === 'complete') {
+        loadGtag();
+    } else {
+        window.addEventListener('load', loadGtag);
+    }
 
     function track(eventName, params) {
         if (typeof window.gtag !== 'function') return;
