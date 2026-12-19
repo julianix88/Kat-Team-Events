@@ -20,11 +20,11 @@ window.KAT_TEAM_WHY = [
         icon: 'fa-microphone',
         title: {
             en: 'Live Vocals. Real Energy.',
-            ro: 'Vocale live. Energie reală.'
+            ro: 'Solistă'
         },
         desc: {
             en: 'Powerful live vocals that add emotion, personality and energy to the most important moments of your event.',
-            ro: 'Vocale live puternice, care aduc emoție, personalitate și energie în momentele cele mai importante ale evenimentului.'
+            ro: 'O prezență și o voce care aduc emoție și dau personalitate momentelor importante ale evenimentului.'
         }
     },
     {

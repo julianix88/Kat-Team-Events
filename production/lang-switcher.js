@@ -94,7 +94,7 @@
             why_eyebrow: 'DE CE KAT?',
             why_title_1: 'Mai mult decât muzică.',
             why_title_2: 'Creăm atmosfera.',
-            why_lead: 'De la prima melodie până la ultimul dans, KAT Team Events aduce muzică, vocale live, prezentare și producție profesională pentru românii din Londra și pentru evenimente în UK.',
+            why_lead: 'De la prima melodie până la ultimul dans, KAT Team Events aduce muzică, momente live, prezentare și producție profesională pentru românii din Londra și pentru evenimente în UK.',
             meet_eyebrow: 'CUNOAȘTE ECHIPA',
             meet_title: 'Oamenii din spatele energiei',
             meet_lead: 'O echipă profesională care aduce muzică, performance live și energie de neuitat la fiecare eveniment.',
