@@ -90,18 +90,25 @@
         });
     }
 
-    function initDisclosureFromHash() {
-        if (window.location.hash !== '#faq') return;
-        var section = document.getElementById('faq');
-        var disclosure = section && section.querySelector('.faq-disclosure');
-        if (disclosure) disclosure.open = true;
+    function initDisclosures() {
+        var faqSection = document.getElementById('faq');
+        var openFromHash = window.location.hash === '#faq';
+
+        document.querySelectorAll('.faq-disclosure').forEach(function (disclosure) {
+            var openForHash = openFromHash && faqSection && faqSection.contains(disclosure);
+            if (openForHash) {
+                disclosure.open = true;
+            } else {
+                disclosure.removeAttribute('open');
+            }
+        });
     }
 
     function init() {
         reduceMotion = prefersReducedMotion();
+        initDisclosures();
         document.querySelectorAll('[data-faq-accordion]').forEach(initAccordion);
-        initDisclosureFromHash();
-        window.addEventListener('hashchange', initDisclosureFromHash);
+        window.addEventListener('hashchange', initDisclosures);
     }
 
     if (document.readyState === 'loading') {

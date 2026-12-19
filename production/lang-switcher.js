@@ -17,7 +17,7 @@
         { '@type': 'Country', name: 'Romania' }
     ];
     var SCHEMA_RO_CITIES = [
-        'Bucharest', 'Cluj-Napoca', 'Timișoara', 'Iași', 'Suceava',
+        'Bucharest', 'Bacău', 'Galați', 'Iași', 'Suceava',
         'Piatra Neamț', 'Botoșani', 'Constanța'
     ];
     var SCHEMA_RO_REGIONS = ['Bucovina', 'Moldova', 'Dobrogea'];

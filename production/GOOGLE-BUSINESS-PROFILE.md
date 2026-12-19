@@ -71,7 +71,7 @@ Apoi selectează ceva de genul:
 
    **Regatul Unit:** London, Greater London, England  
 
-   **România:** București, Cluj-Napoca, Timișoara, Iași, Suceava, Constanța, Piatra Neamț, Botoșani
+   **România:** București, Bacău, Galați, Iași, Suceava, Constanța, Piatra Neamț, Botoșani
 
 2. Adaugă fiecare oraș unde te deplasezi efectiv.
 3. Apasă **Înainte**.
