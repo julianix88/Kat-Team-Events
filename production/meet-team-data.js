@@ -8,7 +8,7 @@ window.KAT_TEAM_MEMBERS = [
         id: 'dj',
         name: 'DJ Kat',
         href: '#DJ',
-        image: 'images/opt/artist-dj-kat.jpg',
+        image: 'images/opt/artist-dj-kat.webp',
         imageWidth: 960,
         imageHeight: 1440,
         role: {
@@ -28,7 +28,7 @@ window.KAT_TEAM_MEMBERS = [
         id: 'singer',
         name: 'Diana Onofrei',
         href: '#Singer',
-        image: 'images/opt/artist-diana.jpg',
+        image: 'images/opt/artist-diana.webp',
         imageWidth: 960,
         imageHeight: 1440,
         role: {
@@ -48,7 +48,7 @@ window.KAT_TEAM_MEMBERS = [
         id: 'mc',
         name: 'Iulian Arama',
         href: '#MC',
-        image: 'images/opt/artist-iulian.jpg',
+        image: 'images/opt/artist-iulian.webp',
         imageWidth: 960,
         imageHeight: 1440,
         role: {

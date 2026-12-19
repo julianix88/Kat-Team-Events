@@ -74,11 +74,11 @@
             'why-kat.js?v=20261219perf2'
         ]);
         whenNear(document.getElementById('artists'), 'artists', [
-            'meet-team-data.js?v=20261219rohome',
+            'meet-team-data.js?v=20261219perf3',
             'artist-gallery.js?v=20261217video'
         ]);
         whenNear(document.getElementById('gallery'), 'gallery', [
-            'gallery-data.js?v=20260930',
+            'gallery-data.js?v=20261219perf3',
             'gallery-editorial.js?v=20261217m2'
         ]);
         whenNear(document.getElementById('reviews'), 'reviews', [
