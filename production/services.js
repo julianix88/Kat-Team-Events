@@ -43,8 +43,11 @@
         grid.innerHTML = items.map(function (item, index) {
             var title = pick(item.title);
             var desc = pick(item.desc);
-            var icon = item.icon || 'fa-star';
+            var icon = item.icon || 'star';
             var delay = (index * 0.07).toFixed(2);
+            var iconHtml = window.KatTeamIcon
+                ? window.KatTeamIcon(icon)
+                : '';
             var linkHtml = '';
             if (item.href) {
                 var linkText = pick(item.linkLabel) || title;
@@ -56,7 +59,7 @@
             return (
                 '<article class="services-item" role="listitem" style="--services-delay: ' + delay + 's">' +
                     '<div class="services-item__icon" aria-hidden="true">' +
-                        '<i class="fa-solid ' + escapeHtml(icon) + '"></i>' +
+                        iconHtml +
                     '</div>' +
                     '<h3 class="services-item__title">' + escapeHtml(title) + '</h3>' +
                     '<p class="services-item__desc">' + escapeHtml(desc) + '</p>' +

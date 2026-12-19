@@ -41,7 +41,9 @@
     function renderStars() {
         var stars = '';
         for (var i = 0; i < 5; i++) {
-            stars += '<i class="fa-solid fa-star reviews-card__star" aria-hidden="true"></i>';
+            stars += window.KatTeamIcon
+                ? window.KatTeamIcon('star', 'reviews-card__star')
+                : '';
         }
         return stars;
     }
@@ -81,7 +83,7 @@
             card.innerHTML =
                 '<div class="reviews-card__top">' +
                     '<div class="reviews-card__stars" aria-label="5 stars">' + renderStars() + '</div>' +
-                    '<span class="reviews-card__source"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</span>' +
+                    '<span class="reviews-card__source">' + (window.KatTeamIcon ? window.KatTeamIcon('facebook') : '') + ' Facebook</span>' +
                 '</div>' +
                 '<blockquote class="reviews-card__quote"><p>' + escapeHtml(text) + '</p></blockquote>' +
                 (meta ? '<p class="reviews-card__meta">' + meta + '</p>' : '') +
@@ -96,7 +98,7 @@
             var viewAll = t('reviews_featured_view_all') || (getLang() === 'ro' ? 'Vezi toate pe Facebook' : 'View all on Facebook');
             summary.innerHTML =
                 '<a href="' + FB_REVIEWS_URL + '" class="reviews-featured__link" target="_blank" rel="noopener noreferrer">' +
-                    '<i class="fa-brands fa-facebook" aria-hidden="true"></i> ' + escapeHtml(viewAll) +
+                    (window.KatTeamIcon ? window.KatTeamIcon('facebook') : '') + ' ' + escapeHtml(viewAll) +
                 '</a>';
         }
 

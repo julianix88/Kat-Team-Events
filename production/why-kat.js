@@ -32,13 +32,16 @@
         grid.innerHTML = items.map(function (item, index) {
             var title = pick(item.title);
             var desc = pick(item.desc);
-            var icon = item.icon || 'fa-star';
+            var icon = item.icon || 'star';
             var delay = (index * 0.08).toFixed(2);
+            var iconHtml = window.KatTeamIcon
+                ? window.KatTeamIcon(icon)
+                : '';
 
             return (
                 '<article class="why-kat__card" role="listitem" style="--why-delay: ' + delay + 's">' +
                     '<div class="why-kat__icon" aria-hidden="true">' +
-                        '<i class="fa-solid ' + escapeHtml(icon) + '"></i>' +
+                        iconHtml +
                     '</div>' +
                     '<h3 class="why-kat__card-title">' + escapeHtml(title) + '</h3>' +
                     '<p class="why-kat__card-desc">' + escapeHtml(desc) + '</p>' +

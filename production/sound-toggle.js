@@ -46,11 +46,6 @@
         if (!btn) return;
         var on = enabled;
         var labels = LABELS[getLang()];
-        var icon = btn.querySelector('.sound-toggle__icon');
-        if (icon) {
-            icon.classList.remove('fa-volume-high', 'fa-volume-xmark');
-            icon.classList.add(on ? 'fa-volume-high' : 'fa-volume-xmark');
-        }
         btn.classList.toggle('sound-toggle--off', !on);
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
         btn.setAttribute('aria-label', labels.aria);
