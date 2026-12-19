@@ -320,6 +320,8 @@ body {
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.04em;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     padding: 0.4rem 0.65rem;
     border: none;
     background: transparent;
@@ -956,6 +958,7 @@ section#home {
     gap: 0.3rem 0.35rem;
     margin: 0;
     padding: 0;
+    list-style: none;
 }
 .topic-chip {
     display: inline-block;
@@ -3831,6 +3834,9 @@ body.gallery-lightbox-open .reviews-fab {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.28rem 0.32rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 .region-chip {
     display: inline-block;
@@ -4613,8 +4619,39 @@ body.gallery-lightbox-open .reviews-fab {
 .site-footer__copy {
     margin: 0;
     font-size: 0.8rem;
-    color: rgba(240, 235, 227, 0.42);
+    color: rgba(240, 235, 227, 0.68);
     letter-spacing: 0.02em;
+}
+.site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    font-size: 0.8rem;
+}
+.site-footer__legal a {
+    color: rgba(240, 235, 227, 0.78);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+.site-footer__legal a:hover,
+.site-footer__legal a:focus-visible {
+    color: var(--gold);
+}
+.site-footer__legal-btn {
+    font: inherit;
+    font-size: 0.8rem;
+    color: rgba(240, 235, 227, 0.78);
+    background: none;
+    border: none;
+    padding: 0.35rem 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+.site-footer__legal-btn:hover,
+.site-footer__legal-btn:focus-visible {
+    color: var(--gold);
 }
 .site-footer__social {
     display: flex;
@@ -4983,27 +5020,27 @@ body.gallery-lightbox-open .reviews-fab {
     }
     .lang-switcher {
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         align-items: stretch;
-        width: 2.65rem;
-        height: 44px;
+        width: auto;
+        height: auto;
         border: 1px solid rgba(212, 160, 48, 0.45);
         border-radius: var(--radius-sm);
         overflow: hidden;
         background: rgba(16, 13, 10, 0.65);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
-    .lang-btn {
-        flex: 1 1 50%;
+    .lang-switcher .lang-btn {
+        flex: 0 0 auto;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 0.66rem;
         font-weight: 700;
         letter-spacing: 0.06em;
-        min-width: 0;
-        min-height: 0;
-        padding: 0;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0 0.35rem;
         line-height: 1;
         border-radius: 0;
         border: none;
@@ -5697,4 +5734,178 @@ body.gallery-lightbox-open .reviews-fab {
 }
 .landing-cta-row .schedule-convert__cta {
     display: inline-flex;
+}
+
+/* —— Cookie consent & legal pages —— */
+body.cookie-banner-open {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.cookie-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1200;
+    padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0));
+    background: linear-gradient(180deg, rgba(12, 10, 8, 0.2) 0%, rgba(12, 10, 8, 0.92) 24%, rgba(12, 10, 8, 0.98) 100%);
+    border-top: 1px solid rgba(212, 160, 48, 0.35);
+}
+.cookie-banner__inner {
+    max-width: 52rem;
+    margin: 0 auto;
+}
+.cookie-banner__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    color: var(--text);
+}
+.cookie-banner__text {
+    margin: 0 0 0.75rem;
+    font-size: 0.92rem;
+    color: rgba(240, 235, 227, 0.88);
+    line-height: 1.55;
+}
+.cookie-banner__links {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+}
+.cookie-banner__links a {
+    color: var(--gold);
+}
+.cookie-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.cookie-banner__btn {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 1rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+.cookie-banner__btn--primary {
+    background: var(--gold);
+    color: #12100c;
+}
+.cookie-banner__btn--secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+.cookie-banner__btn--ghost {
+    background: transparent;
+    color: rgba(240, 235, 227, 0.88);
+    border-color: rgba(212, 160, 48, 0.35);
+}
+.cookie-banner__btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+.cookie-prefs {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.65);
+}
+.cookie-prefs__panel {
+    width: min(100%, 28rem);
+    max-height: min(90vh, 32rem);
+    overflow: auto;
+    background: #15120e;
+    border: 1px solid rgba(212, 160, 48, 0.35);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+}
+.cookie-prefs__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+}
+.cookie-prefs__intro,
+.cookie-prefs__desc {
+    font-size: 0.9rem;
+    color: rgba(240, 235, 227, 0.85);
+    line-height: 1.5;
+}
+.cookie-prefs__field {
+    margin: 1rem 0;
+}
+.cookie-prefs__label {
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+}
+.cookie-prefs__toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+.legal-page-body {
+    background: var(--bg);
+    color: var(--text);
+}
+.site-header--legal .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+}
+.legal-back {
+    color: var(--gold);
+    font-size: 0.9rem;
+}
+.legal-page {
+    padding: 1rem 0 3rem;
+    max-width: 46rem;
+}
+.legal-lang {
+    display: inline-flex;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(212, 160, 48, 0.4);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+.legal-block h1 {
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    margin: 0 0 0.5rem;
+}
+.legal-block h2 {
+    font-size: 1.15rem;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--gold);
+}
+.legal-block p,
+.legal-block li {
+    line-height: 1.6;
+    color: rgba(240, 235, 227, 0.9);
+}
+.legal-meta {
+    font-size: 0.85rem;
+    color: rgba(240, 235, 227, 0.65);
+}
+.legal-inline-btn {
+    font: inherit;
+    color: var(--gold);
+    background: none;
+    border: none;
+    padding: 0;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.site-footer--legal {
+    padding: 1.5rem 0 2rem;
+}
+.why-kat__grid,
+.meet-team__grid,
+.services-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }

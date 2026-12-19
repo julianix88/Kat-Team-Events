@@ -21,8 +21,8 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EntertainmentBusiness", "@id": "https://katteamevents.com/#business", "name": "Kat Team Events", "url": "https://katteamevents.com/", "telephone": "+447590299765", "address": {"@type": "PostalAddress", "streetAddress": "25 Colindeep Lane", "addressLocality": "London", "postalCode": "NW4 4SG", "addressCountry": "GB"}}, {"@type": "Person", "@id": "https://katteamevents.com/#diana-onofrei", "name": "Diana Onofrei", "jobTitle": "Solistă live", "url": "https://katteamevents.com/solista-romana-londra/", "image": "https://katteamevents.com/images/opt/artist-diana.jpg", "worksFor": {"@id": "https://katteamevents.com/#business"}}, {"@type": "Service", "name": "Solistă română în Londra", "url": "https://katteamevents.com/solista-romana-londra/", "provider": {"@id": "https://katteamevents.com/#business"}, "areaServed": [{"@type": "City", "name": "London", "containedInPlace": {"@type": "Country", "name": "United Kingdom"}}, {"@type": "Country", "name": "United Kingdom"}], "serviceType": "Solistă live pentru evenimente românești", "description": "Solistă română în Londra: Diana Onofrei, muzică live pop, blues și tradițional la nunți, botezuri și evenimente în UK, în echipa KAT Team Events cu DJ Kat și MC Iulian Arama.", "inLanguage": "ro"}]}</script>
     <script type="application/ld+json" id="faqSchemaSinger">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Cine este Diana Onofrei?", "acceptedAnswer": {"@type": "Answer", "text": "Diana Onofrei este solista live a KAT Team Events. Cântă pop, blues și repertoriu tradițional la nunți și evenimente, alături de DJ Kat și MC-ul Iulian Arama."}}, {"@type": "Question", "name": "Poate cânta la o nuntă românească în Londra?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Diana lucrează la nunți românești în Londra și la evenimente private în UK, ca parte a echipei de entertainment."}}, {"@type": "Question", "name": "Este KAT o formație live?", "acceptedAnswer": {"@type": "Answer", "text": "Nu. Diana cântă live peste muzica și producția echipei. Nu suntem o orchestră. Instrumentiști pot fi adăugați opțional, la cerere."}}, {"@type": "Question", "name": "Cum o rezerv?", "acceptedAnswer": {"@type": "Answer", "text": "Disponibilitatea se verifică pe WhatsApp, la +44 7590 299765, cu data și locația evenimentului."}}]}</script>
     <link rel="preload" href="/fonts/federo-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/style.css?v=20261219perf2" as="style">
-    <link rel="stylesheet" href="/style.css?v=20261219perf2">
+    <link rel="preload" href="/style.css?v=20261219fixes1" as="style">
+    <link rel="stylesheet" href="/style.css?v=20261219fixes1">
     <link rel="icon" href="/images/Logo.png" type="image/png">
 </head>
 <body class="landing-page">
@@ -126,6 +126,11 @@
                 </div>
             </div>
             <div class="site-footer__bottom">
+                <nav class="site-footer__legal" aria-label="Legal">
+                    <a href="/politica-confidentialitate/" data-landing-i18n="legal_privacy">Politica de confidențialitate</a>
+                    <a href="/politica-cookie/" data-landing-i18n="legal_cookies">Politica privind cookie-urile</a>
+                    <button type="button" class="site-footer__legal-btn" data-cookie-settings><span data-cookie-i18n="reopen">Setări cookie-uri</span></button>
+                </nav>
                 <p class="site-footer__copy"><span aria-hidden="true">©</span> 2026 Kat Team Events</p>
             </div>
         </div>
@@ -135,12 +140,12 @@
         <span class="visually-hidden">Contact KAT Team on WhatsApp</span>
     </a>
     <script src="/analytics-config.js?v=20260630" defer></script>
-    <script src="/analytics.js?v=20261219perf1" defer></script>
+    <script src="/cookie-consent.js?v=20261219predeploy1" defer></script>
     <script src="/icons.js?v=20261219perf2" defer></script>
     <script src="/mobile-nav.js?v=20260630" defer></script>
     <script src="/faq-accordion.js?v=20261219faqinit" defer></script>
     <script src="/schedule.js?v=20261217sprint1wa" defer></script>
-    <script src="/landing-lang.js?v=20261217sprint1b" defer></script>
+    <script src="/landing-lang.js?v=20261219predeploy" defer></script>
     <script src="/landing-video.js?v=20261217video" defer></script>
 </body>
 </html>

@@ -81,4 +81,4 @@ Use your usual process ([DEPLOY.md](./DEPLOY.md)).
 
 ## Booked dates (unchanged)
 
-Which days show as available vs booked is still controlled in `schedule.js` (`BOOKED_DATES` or `BOOKED_DATES_SOURCE_URL`). See [SCHEDULE-UPDATE.md](./SCHEDULE-UPDATE.md).
+Which days show as available vs booked is still controlled in `schedule.js` (`BOOKED_DATES` or `BOOKED_DATES_SOURCE_URL`). See internal copies at `docs/internal/SCHEDULE-UPDATE.html` and `docs/internal/SCHEDULE-UPDATE.md` in the repository (not deployed to the public site).

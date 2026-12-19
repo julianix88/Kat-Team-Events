@@ -57,7 +57,7 @@
             }
 
             return (
-                '<article class="services-item" role="listitem" style="--services-delay: ' + delay + 's">' +
+                '<li class="services-item" style="--services-delay: ' + delay + 's">' +
                     '<div class="services-item__icon" aria-hidden="true">' +
                         iconHtml +
                     '</div>' +
@@ -65,7 +65,7 @@
                     '<p class="services-item__desc">' + escapeHtml(desc) + '</p>' +
                     linkHtml +
                     '<span class="services-item__accent" aria-hidden="true"></span>' +
-                '</article>'
+                '</li>'
             );
         }).join('');
     }

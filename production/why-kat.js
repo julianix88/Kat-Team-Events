@@ -39,13 +39,13 @@
                 : '';
 
             return (
-                '<article class="why-kat__card" role="listitem" style="--why-delay: ' + delay + 's">' +
+                '<li class="why-kat__card" style="--why-delay: ' + delay + 's">' +
                     '<div class="why-kat__icon" aria-hidden="true">' +
                         iconHtml +
                     '</div>' +
                     '<h3 class="why-kat__card-title">' + escapeHtml(title) + '</h3>' +
                     '<p class="why-kat__card-desc">' + escapeHtml(desc) + '</p>' +
-                '</article>'
+                '</li>'
             );
         }).join('');
     }

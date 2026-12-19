@@ -21,8 +21,8 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EntertainmentBusiness", "@id": "https://katteamevents.com/#business", "name": "Kat Team Events", "url": "https://katteamevents.com/", "telephone": "+447590299765", "address": {"@type": "PostalAddress", "streetAddress": "25 Colindeep Lane", "addressLocality": "London", "postalCode": "NW4 4SG", "addressCountry": "GB"}}, {"@type": "Person", "@id": "https://katteamevents.com/#dj-kat", "name": "DJ Kat", "jobTitle": "DJ", "url": "https://katteamevents.com/dj-roman-londra/", "image": "https://katteamevents.com/images/opt/artist-dj-kat.jpg", "worksFor": {"@id": "https://katteamevents.com/#business"}}, {"@type": "Service", "name": "DJ român în Londra", "url": "https://katteamevents.com/dj-roman-londra/", "provider": {"@id": "https://katteamevents.com/#business"}, "areaServed": [{"@type": "City", "name": "London", "containedInPlace": {"@type": "Country", "name": "United Kingdom"}}, {"@type": "Country", "name": "United Kingdom"}], "serviceType": "DJ pentru evenimente românești", "description": "DJ român în Londra: DJ Kat pentru nunți, botezuri și evenimente private în UK, în echipa KAT Team Events cu solistă live Diana Onofrei și MC Iulian Arama.", "inLanguage": "ro"}]}</script>
     <script type="application/ld+json" id="faqSchemaDj">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Cine este DJ Kat?", "acceptedAnswer": {"@type": "Answer", "text": "DJ Kat este DJ-ul KAT Team Events, cu peste 25 de ani în industrie. Alege muzica de la momentele emoționante până pe ringul de dans, la nunți și evenimente românești în Londra."}}, {"@type": "Question", "name": "Cântă DJ Kat și la botezuri în Londra?", "acceptedAnswer": {"@type": "Answer", "text": "Da. DJ Kat lucrează la nunți, botezuri și evenimente private. Detaliile se confirmă pe WhatsApp."}}, {"@type": "Question", "name": "Pot avea DJ și solistă împreună?", "acceptedAnswer": {"@type": "Answer", "text": "Da. DJ Kat lucrează în echipă cu Diana Onofrei și MC-ul Iulian Arama. Pe site găsiți și pagina despre nunta românească în Londra."}}, {"@type": "Question", "name": "Lucrați în afara Londrei?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Baza este în Londra (NW4); echipa se deplasează în Greater London și în restul Angliei, în funcție de disponibilitate."}}, {"@type": "Question", "name": "Cum îl contactez?", "acceptedAnswer": {"@type": "Answer", "text": "Scrieți pe WhatsApp la +44 7590 299765 cu data, locația și tipul evenimentului."}}]}</script>
     <link rel="preload" href="/fonts/federo-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/style.css?v=20261219perf2" as="style">
-    <link rel="stylesheet" href="/style.css?v=20261219perf2">
+    <link rel="preload" href="/style.css?v=20261219fixes1" as="style">
+    <link rel="stylesheet" href="/style.css?v=20261219fixes1">
     <link rel="icon" href="/images/Logo.png" type="image/png">
 </head>
 <body class="landing-page">
@@ -127,6 +127,11 @@
                 </div>
             </div>
             <div class="site-footer__bottom">
+                <nav class="site-footer__legal" aria-label="Legal">
+                    <a href="/politica-confidentialitate/" data-landing-i18n="legal_privacy">Politica de confidențialitate</a>
+                    <a href="/politica-cookie/" data-landing-i18n="legal_cookies">Politica privind cookie-urile</a>
+                    <button type="button" class="site-footer__legal-btn" data-cookie-settings><span data-cookie-i18n="reopen">Setări cookie-uri</span></button>
+                </nav>
                 <p class="site-footer__copy"><span aria-hidden="true">©</span> 2026 Kat Team Events</p>
             </div>
         </div>
@@ -136,12 +141,12 @@
         <span class="visually-hidden">Contact KAT Team on WhatsApp</span>
     </a>
     <script src="/analytics-config.js?v=20260630" defer></script>
-    <script src="/analytics.js?v=20261219perf1" defer></script>
+    <script src="/cookie-consent.js?v=20261219predeploy1" defer></script>
     <script src="/icons.js?v=20261219perf2" defer></script>
     <script src="/mobile-nav.js?v=20260630" defer></script>
     <script src="/faq-accordion.js?v=20261219faqinit" defer></script>
     <script src="/schedule.js?v=20261217sprint1wa" defer></script>
-    <script src="/landing-lang.js?v=20261217sprint1b" defer></script>
+    <script src="/landing-lang.js?v=20261219predeploy" defer></script>
     <script src="/landing-video.js?v=20261217video" defer></script>
 </body>
 </html>

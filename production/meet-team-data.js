@@ -20,7 +20,7 @@ window.KAT_TEAM_MEMBERS = [
             ro: 'DJ Kat la console'
         },
         blurb: {
-            en: 'Over 15 years in music. From emotional moments to the dance floor, he brings the right songs at the right moment.',
+            en: 'Over 25 years in music. From emotional moments to the dance floor, he brings the right songs at the right moment.',
             ro: 'Peste 25 de ani în muzică. Prin muzică, DJ Kat creează atmosfera serii, ține energia sus și transformă ringul de dans în locul în care invitații vor să fie.'
         }
     },

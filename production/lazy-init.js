@@ -85,16 +85,14 @@
             'reviews-data.js?v=20260713',
             'reviews-display.js?v=20261219perf2'
         ]);
+        whenNear(document.getElementById('faq'), 'faq', [
+            'faq-accordion.js?v=20261219faqinit'
+        ]);
         whenNear(document.getElementById('offer'), 'offer', [
             'services-data.js?v=20261219rohome',
             'services.js?v=20261219perf2'
         ]);
 
-        window.addEventListener('load', function () {
-            setTimeout(function () {
-                pending.forEach(function (run) { run(); });
-            }, 4000);
-        });
     }
 
     if (document.readyState === 'loading') {

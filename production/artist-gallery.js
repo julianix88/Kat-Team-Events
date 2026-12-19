@@ -61,7 +61,7 @@
         galleryEl.innerHTML = members.map(function (member, index) {
             var delay = (index * 0.1).toFixed(2);
             return (
-                '<article class="meet-team__card artist-flip-card" role="listitem" data-artist-index="' + index + '" style="--reveal-delay: ' + delay + 's">' +
+                '<li class="meet-team__card artist-flip-card" data-artist-index="' + index + '" style="--reveal-delay: ' + delay + 's">' +
                     '<button type="button" class="meet-team__link artist-flip-card__trigger" aria-expanded="false" aria-controls="artistExpandedView">' +
                         '<div class="artist-flip-card__scene">' +
                             '<div class="artist-flip-card__inner">' +
@@ -82,7 +82,7 @@
                             '</div>' +
                         '</div>' +
                     '</button>' +
-                '</article>'
+                '</li>'
             );
         }).join('');
 
