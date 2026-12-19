@@ -90,9 +90,18 @@
         });
     }
 
+    function initDisclosureFromHash() {
+        if (window.location.hash !== '#faq') return;
+        var section = document.getElementById('faq');
+        var disclosure = section && section.querySelector('.faq-disclosure');
+        if (disclosure) disclosure.open = true;
+    }
+
     function init() {
         reduceMotion = prefersReducedMotion();
         document.querySelectorAll('[data-faq-accordion]').forEach(initAccordion);
+        initDisclosureFromHash();
+        window.addEventListener('hashchange', initDisclosureFromHash);
     }
 
     if (document.readyState === 'loading') {

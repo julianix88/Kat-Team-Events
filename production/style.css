@@ -3896,6 +3896,88 @@ body.gallery-lightbox-open .reviews-fab {
 .faq-section__inner {
     max-width: 44rem;
 }
+.faq-section:has(.faq-disclosure:not([open])) {
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+}
+.faq-disclosure {
+    border: 1px solid rgba(201, 162, 39, 0.16);
+    border-radius: var(--radius-md);
+    background: rgba(14, 12, 10, 0.35);
+}
+.faq-disclosure[open] {
+    background: transparent;
+    border-color: rgba(201, 162, 39, 0.1);
+}
+.faq-disclosure__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.1rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+.faq-disclosure__summary::-webkit-details-marker {
+    display: none;
+}
+.faq-disclosure__summary::marker {
+    content: '';
+}
+.faq-disclosure__summary:focus-visible {
+    outline: 1px solid rgba(201, 162, 39, 0.55);
+    outline-offset: 3px;
+    border-radius: var(--radius-md);
+}
+.faq-disclosure__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+    color: rgba(240, 235, 227, 0.9);
+}
+.faq-disclosure[open] .faq-disclosure__title {
+    color: var(--text);
+}
+.faq-disclosure__icon {
+    position: relative;
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    color: rgba(224, 188, 74, 0.55);
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+.faq-disclosure__icon::before,
+.faq-disclosure__icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.65rem;
+    height: 1px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+}
+.faq-disclosure__icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+.faq-disclosure[open] .faq-disclosure__icon {
+    transform: rotate(45deg);
+    color: rgba(224, 188, 74, 0.85);
+}
+.faq-disclosure__content {
+    padding: 0 0.35rem 0.35rem;
+}
+.faq-disclosure[open] .faq-disclosure__content {
+    padding-top: 0.35rem;
+}
+.faq-disclosure[open] .faq-disclosure__summary {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(201, 162, 39, 0.12);
+    margin-bottom: 0.35rem;
+}
 .faq-header {
     text-align: center;
     margin: 0 auto 2.25rem;
