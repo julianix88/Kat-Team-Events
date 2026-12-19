@@ -314,9 +314,12 @@
             footer_category: 'Servicii pentru nunți',
             footer_areas: 'Zone: Suceava, România · Londra, Anglia · Regatul Unit',
             footer_text: 'Kat Team Events – Facem din sărbătoarea ta un moment de neuitat.',
-            title: 'DJ Român, Solistă și MC în Londra | KAT Team Events',
-            description: 'Echipă de entertainment pentru românii din Londra: DJ Kat, solista Diana Onofrei și MC Iulian Arama — nunți, botezuri și evenimente în UK. Scrieți-ne pe WhatsApp.',
-            keywords: 'DJ român Londra, solistă română Londra, MC român Londra, nuntă românească Londra, botez românesc UK, KAT Team Events'
+            title: 'KAT Team Events | Echipă entertainment românesc Londra și UK | DJ, solistă, MC',
+            description: 'Echipă de entertainment pentru românii din Londra și UK: DJ Kat, solistă Diana Onofrei, MC Iulian Arama, sunet și lumină. Nunți, botezuri și evenimente. WhatsApp.',
+            keywords: 'echipă entertainment Londra, entertainment românesc UK, DJ român Londra, solistă română Londra, MC român Londra, nuntă românească Londra, KAT Team Events',
+            schemaBusinessDescription: 'Echipă de entertainment pentru românii din Londra și UK: DJ Kat, solistă Diana Onofrei, MC Iulian Arama, sunet și lumină. Nunți, botezuri și evenimente, cu acoperire și în România.',
+            schemaWebsiteDescription: 'Echipă de entertainment pentru românii din Londra și UK — DJ, solistă live și MC pentru nunți și evenimente.',
+            ogImageAlt: 'Kat Team Events — logo'
         },
         en: {
             skip: 'Skip to main content',
@@ -566,9 +569,12 @@
             footer_category: 'Wedding service',
             footer_areas: 'Areas: Suceava, Romania · London, England · United Kingdom',
             footer_text: 'Kat Team Events – Making your celebration unforgettable.',
-            title: 'Romanian DJ, Singer & MC in London | KAT Team Events',
-            description: 'Entertainment team for Romanian events in London: DJ Kat, live vocalist Diana Onofrei and MC Iulian Arama. WhatsApp to check availability.',
-            keywords: 'Romanian DJ London, Romanian singer London, Romanian MC London, Romanian wedding London, KAT Team Events'
+            title: 'KAT Team Events | Romanian entertainment team London & UK | DJ, singer, MC',
+            description: 'Entertainment team for Romanians in London and the UK: DJ Kat, live singer Diana Onofrei, MC Iulian Arama, sound and lighting. Weddings, baptisms and events. WhatsApp.',
+            keywords: 'Romanian entertainment team London, Romanian events UK, Romanian DJ London, Romanian singer London, Romanian MC London, Romanian wedding London, KAT Team Events',
+            schemaBusinessDescription: 'Entertainment team for Romanians in London and the UK: DJ Kat, live singer Diana Onofrei, MC Iulian Arama, sound and lighting. Weddings, baptisms and events, with coverage in Romania too.',
+            schemaWebsiteDescription: 'Entertainment team for Romanians in London and the UK — DJ, live vocals and MC for weddings and events.',
+            ogImageAlt: 'Kat Team Events — logo'
         }
     };
 
@@ -605,6 +611,7 @@
         setOgMeta('og:title', t.title);
         setOgMeta('og:description', t.description);
         setOgMeta('og:image', SITE_IMAGE);
+        setOgMeta('og:image:alt', t.ogImageAlt || 'Kat Team Events — logo');
         setOgMeta('og:locale', lang === 'ro' ? 'ro_RO' : 'en_GB');
         var canonical = document.getElementById('canonicalLink');
         if (canonical) canonical.setAttribute('href', SITE_URL);
@@ -621,7 +628,7 @@
             name: 'Kat Team Events',
             url: SITE_URL,
             image: SITE_IMAGE,
-            description: t.description,
+            description: t.schemaBusinessDescription || t.description,
             telephone: SCHEMA_PHONE,
             address: SCHEMA_ADDRESS,
             sameAs: SCHEMA_SAME_AS,
@@ -644,8 +651,8 @@
             }],
             hasMap: SCHEMA_MAP_URL,
             knowsAbout: lang === 'ro'
-                ? ['nuntă românească Londra', 'echipă entertainment Londra', 'solistă română Londra', 'MC român Londra', 'DJ român Londra', 'botez românesc UK']
-                : ['Romanian DJ London', 'Romanian singer London', 'Romanian MC London', 'Romanian wedding London'],
+                ? ['echipă entertainment Londra', 'entertainment românesc UK', 'nuntă românească Londra', 'solistă română Londra', 'DJ român Londra', 'MC român Londra']
+                : ['Romanian entertainment team London', 'Romanian events UK', 'Romanian wedding London', 'Romanian singer London', 'Romanian DJ London', 'Romanian MC London'],
             serviceType: lang === 'ro'
                 ? ['DJ', 'Solistă live', 'MC', 'Sunet și lumină evenimente']
                 : ['DJ', 'Live vocals', 'MC', 'Event sound and lighting']
@@ -663,8 +670,18 @@
             name: 'Kat Team Events',
             url: SITE_URL,
             inLanguage: lang === 'ro' ? ['ro-RO', 'en-GB'] : ['en-GB', 'ro-RO'],
-            description: t.description
+            description: t.schemaWebsiteDescription || t.description
         });
+    }
+
+    function getFaqSchemaAnswer(t, index) {
+        var before = t['faq_a' + index + '_before'];
+        var link = t['faq_a' + index + '_link'];
+        var after = t['faq_a' + index + '_after'];
+        if (before != null && link != null && after != null) {
+            return before + link + after;
+        }
+        return t['faq_a' + index];
     }
 
     function setFaqSchema(lang) {
@@ -674,7 +691,7 @@
         var mainEntity = [];
         for (var i = 1; i <= FAQ_COUNT; i++) {
             var q = t['faq_q' + i];
-            var a = t['faq_a' + i];
+            var a = getFaqSchemaAnswer(t, i);
             if (!q || !a) continue;
             mainEntity.push({
                 '@type': 'Question',
