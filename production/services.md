@@ -3,7 +3,7 @@
 **Business:** Kat Team Events  
 **Website:** https://katteamevents.com/  
 **Phone / WhatsApp:** +44 7590 299765  
-**Base:** 25 Colindeep Lane, London NW4 4SG  
+**Base:** London  
 **Primary market:** London and the UK (including Romanian weddings and baptisms)  
 **Additional coverage:** travel to Romania  
 **Last updated:** 2026-12-17

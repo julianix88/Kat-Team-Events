@@ -1227,6 +1227,12 @@ section#home {
     line-height: 1.7;
     color: var(--text-muted);
 }
+.why-kat__lead + .why-kat__lead {
+    margin-top: 1rem;
+}
+.why-kat__lead:empty {
+    display: none;
+}
 .why-kat__grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

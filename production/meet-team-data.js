@@ -20,8 +20,8 @@ window.KAT_TEAM_MEMBERS = [
             ro: 'DJ Kat la console'
         },
         blurb: {
-            en: 'Over 25 years in music. From emotional moments to the dance floor, he brings the right songs at the right moment.',
-            ro: 'Peste 25 de ani în muzică. Prin muzică, DJ Kat creează atmosfera serii, ține energia sus și transformă ringul de dans în locul în care invitații vor să fie.'
+            en: 'More than 25 years in music. Passion, professionalism and the right atmosphere—from heartfelt moments to high-energy sets.',
+            ro: 'Peste 25 de ani în industria muzicală. Pasiune, profesionalism și atmosfera potrivită — de la emoție la energie pe ringul de dans.'
         }
     },
     {
@@ -32,16 +32,16 @@ window.KAT_TEAM_MEMBERS = [
         imageWidth: 960,
         imageHeight: 1440,
         role: {
-            en: 'Live Vocals',
-            ro: 'Vocale live'
+            en: 'Live Singer',
+            ro: 'Solistă'
         },
         alt: {
             en: 'Diana Onofrei singing',
             ro: 'Diana Onofrei cântând'
         },
         blurb: {
-            en: 'A voice that can deliver soft blues or fill the room with power and energy—and invite everyone onto the dance floor.',
-            ro: 'O voce care poate oferi blues lin sau umple sala cu putere și energie — și îi invită pe toți pe ringul de dans.'
+            en: 'An expressive voice and varied repertoire—elegance, emotion and energy in every live moment.',
+            ro: 'Voce expresivă și repertoriu variat — eleganță, emoție și energie în fiecare moment live.'
         }
     },
     {
@@ -52,16 +52,16 @@ window.KAT_TEAM_MEMBERS = [
         imageWidth: 960,
         imageHeight: 1440,
         role: {
-            en: 'MC',
-            ro: 'MC'
+            en: 'Master of Ceremonies',
+            ro: 'Maestru de ceremonii'
         },
         alt: {
-            en: 'Iulian Arama, Master of Ceremony',
-            ro: 'Iulian Arama, Maestru de Ceremonii'
+            en: 'Iulian Arama, Master of Ceremonies',
+            ro: 'Iulian Arama, maestru de ceremonii'
         },
         blurb: {
-            en: 'Our Master of Ceremony—warm energy, stand-up experience, and a gift for putting every guest at ease.',
-            ro: 'Maestrul de ceremonii aduce energie caldă, experiență de stand-up comedy și îi face pe invitați să se simtă în largul lor pe ringul de dans.'
+            en: 'Charismatic hosting—coordinates key moments, keeps the energy up and brings guests in with natural humour.',
+            ro: 'Prezentare carismatică — coordonează momentele importante, ține atmosfera vie și implică invitații cu naturalețe.'
         }
     }
 ];

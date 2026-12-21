@@ -116,7 +116,7 @@ Kat Team Events oferă entertainment profesional pentru nunți, botezuri și pet
 
 **Variantă mai lungă:**
 ```
-Kat Team Events este o echipă de entertainment pentru nunți, botezuri și petreceri private în România și Anglia. Oferim DJ profesionist, solistă live și MC într-un pachet coordonat. DJ Kat aduce peste 15 ani de experiență, Diana Onofrei cântă live pop, blues și repertoriu tradițional, iar Iulian Arama asigură prezentarea și animarea serii. Includem sunet profesional, lumină de sală și efecte speciale. Lucrăm la săli, hoteluri și locații private, adaptând programul muzical la stilul mirilor și al oaspeților.
+Kat Team Events este o echipă de entertainment pentru nunți, botezuri și petreceri private în România și Anglia. Oferim DJ profesionist, solistă live și MC într-un pachet coordonat. DJ Kat aduce peste 25 de ani de experiență, Diana Onofrei cântă live pop, blues și repertoriu tradițional, iar Iulian Arama asigură prezentarea și animarea serii. Includem sunet profesional, lumină de sală și efecte speciale. Lucrăm la săli, hoteluri și locații private, adaptând programul muzical la stilul mirilor și al oaspeților.
 ```
 
 ---
