@@ -1658,6 +1658,17 @@ section#home {
     line-height: 1.65;
     color: rgba(240, 235, 227, 0.76);
 }
+.schedule-convert__notice {
+    margin: 1rem 0 0;
+    max-width: 36rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(240, 235, 227, 0.92);
+    background: rgba(201, 162, 39, 0.12);
+    border: 1px solid rgba(201, 162, 39, 0.35);
+    border-radius: 0.5rem;
+}
 .schedule-convert__actions {
     display: flex;
     flex-direction: column;

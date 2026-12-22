@@ -106,8 +106,29 @@
         });
     }
 
+    function setupBookingAvailabilityNotice() {
+        var notice = document.getElementById('scheduleBookingNotice');
+        if (!notice) return;
+
+        fetch('schedule-booking-status.php', {
+            method: 'GET',
+            headers: { Accept: 'application/json' },
+            credentials: 'same-origin'
+        })
+            .then(function (res) {
+                if (!res.ok) return null;
+                return res.json();
+            })
+            .then(function (body) {
+                if (!body || body.emailBooking) return;
+                notice.hidden = false;
+            })
+            .catch(function () {});
+    }
+
     function init() {
         syncWhatsAppEnquiryLinks();
+        setupBookingAvailabilityNotice();
     }
 
     if (document.readyState === 'loading') {

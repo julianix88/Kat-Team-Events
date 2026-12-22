@@ -9,3 +9,40 @@ assets
 css
 js
 index.html
+
+# --- Batch 1: exclude from production image (sources stay in repo) ---
+# Operator / QA artifacts (public site uses production/ only)
+production/deploy-logs/
+production/mobile-ux-captures/
+production/media-performance-audit.txt
+production/parking-page.shtml
+production/nc_assets/
+
+# Gallery JPEG masters (site uses thumbs/ + medium/ WebP only)
+production/images/Gallery/*.jpg
+production/images/Gallery/*.JPG
+production/images/Gallery/*.jpeg
+production/images/Gallery/*.JPEG
+
+# Unused legacy hero/artist image sources in images/ root (site uses images/opt/)
+production/images/Dj Kat on decks.jpg
+production/images/dj.jpg
+production/images/solista.jpeg
+production/images/MC si animatie.jpg
+production/images/Diana Profil.jpg
+production/images/Diana Onofrei singing.jpg
+production/images/formatie.jpeg
+production/images/KAT TEAM EVENTS.jpg
+
+# Video masters (site uses production/video/optimized/ only)
+production/video/DJ Kat.mp4
+production/video/Diana Onofrei.mp4
+production/video/MC Iulian Arama.mp4
+production/video/Video main 01.mp4
+production/video/hero-banner-720p.mp4
+production/video/hero-promo-loop.mp4
+
+# Reports and local audit artifacts (repo root)
+KAT_*.md
+audit-lighthouse-*.json
+*.log

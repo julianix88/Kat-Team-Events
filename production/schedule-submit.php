@@ -10,22 +10,54 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $configPath = '/run/secrets/booking-config.php';
-if (!is_readable($configPath)) {
+$whatsappUrl = 'https://wa.me/447590299765';
+
+function kat_booking_unavailable_response(string $message, string $whatsappUrl): void
+{
     http_response_code(503);
-    echo json_encode(['error' => 'Booking is not configured yet. Please contact us by phone or WhatsApp.']);
+    echo json_encode([
+        'error' => $message,
+        'code' => 'booking_unavailable',
+        'whatsappUrl' => $whatsappUrl,
+    ]);
+}
+
+if (!is_readable($configPath)) {
+    kat_booking_unavailable_response(
+        'Online booking submission is temporarily unavailable. Please contact us on WhatsApp.',
+        $whatsappUrl
+    );
     exit;
 }
 
-/** @var array{to:string,from:string,subject_prefix?:string} $config */
-$config = require $configPath;
+try {
+    /** @var array{to:string,from:string,subject_prefix?:string} $config */
+    $config = require $configPath;
+} catch (Throwable $e) {
+    kat_booking_unavailable_response(
+        'Online booking submission is temporarily unavailable. Please contact us on WhatsApp.',
+        $whatsappUrl
+    );
+    exit;
+}
+
+if (!is_array($config)) {
+    kat_booking_unavailable_response(
+        'Online booking submission is temporarily unavailable. Please contact us on WhatsApp.',
+        $whatsappUrl
+    );
+    exit;
+}
 
 $to = trim($config['to'] ?? '');
 $from = trim($config['from'] ?? '');
 $subjectPrefix = trim($config['subject_prefix'] ?? 'Schedule request – Kat Team Events');
 
 if ($to === '' || $from === '' || !filter_var($to, FILTER_VALIDATE_EMAIL) || !filter_var($from, FILTER_VALIDATE_EMAIL)) {
-    http_response_code(503);
-    echo json_encode(['error' => 'Booking email is not configured correctly.']);
+    kat_booking_unavailable_response(
+        'Online booking submission is temporarily unavailable. Please contact us on WhatsApp.',
+        $whatsappUrl
+    );
     exit;
 }
 
@@ -113,7 +145,10 @@ $sent = @mail($to, $subject, $body, implode("\r\n", $headers));
 
 if (!$sent) {
     http_response_code(500);
-    echo json_encode(['error' => 'Could not send your request. Please try WhatsApp or phone.']);
+    echo json_encode([
+        'error' => 'Could not send your request. Please try WhatsApp or phone.',
+        'whatsappUrl' => $whatsappUrl,
+    ]);
     exit;
 }
 
