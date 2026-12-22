@@ -66,6 +66,14 @@
     };
     var FAQ_COUNT = 11;
 
+    var SERVICE_HREFS = {
+        dj: { ro: '/dj-roman-londra/', en: '/romanian-dj-london/' },
+        singer: { ro: '/solista-romana-londra/', en: '/romanian-singer-london/' },
+        wedding: { ro: '/nunta-romaneasca-londra/', en: '/romanian-wedding-london/' },
+        christening: { ro: '/botez-romanesc-uk/', en: '/romanian-christening-uk/' },
+        mc: { ro: '/mc-roman-londra/', en: '/romanian-mc-london/' }
+    };
+
     var T = {
         ro: {
             skip: 'Sari la conținutul principal',
@@ -260,9 +268,15 @@
             faq_a3_after: '.',
             faq_a3: 'Da. Echipă integrată DJ Kat, Diana Onofrei și Iulian Arama. Pachet pentru nuntă: katteamevents.com/nunta-romaneasca-londra/.',
             faq_q4: 'Oferiți MC român pentru nunți și botezuri?',
-            faq_a4: 'Da. Iulian Arama este maestrul de ceremonii al echipei. Coordonează momentele importante, implică invitații cu naturalețe și asigură fluxul armonios al evenimentului.',
+            faq_a4_before: 'Da. Iulian Arama este maestrul de ceremonii al echipei. Detalii pe pagina ',
+            faq_a4_link: 'MC român în Londra',
+            faq_a4_after: ' — coordonează momentele importante, implică invitații și menține fluxul evenimentului.',
+            faq_a4: 'Da. Iulian Arama este maestrul de ceremonii al echipei. Detalii: MC român în Londra.',
             faq_q5: 'Ce servicii muzicale sunt disponibile pentru botezuri românești în UK?',
-            faq_a5: 'Pentru botezuri românești în UK oferim DJ, vocale live, MC și, unde este nevoie, sunet și lumină profesională. Detaliile se stabilesc pe WhatsApp, în funcție de locație și program.',
+            faq_a5_before: 'Pentru botezuri românești în UK oferim DJ, vocale live, MC și, unde este nevoie, sunet și lumină. Vezi ',
+            faq_a5_link: 'botez românesc în Londra și UK',
+            faq_a5_after: '; detaliile se stabilesc pe WhatsApp, în funcție de locație și program.',
+            faq_a5: 'Pentru botezuri românești în UK: DJ, vocale live, MC, sunet și lumină. Pagină dedicată botez românesc UK.',
             faq_q6: 'KAT Team Events oferă o formație live?',
             faq_a6: 'Nu suntem o orchestră sau o formație tradițională. Suntem o echipă de entertainment: DJ, solistă live și MC. Instrumentiști (saxofon, pian, vioară) pot fi adăugați opțional, la cerere.',
             faq_q7: 'Cum rezervăm pentru data nunții sau a botezului?',
@@ -319,6 +333,11 @@
             footer_link_services: 'Servicii',
             footer_link_faq: 'FAQ',
             footer_link_booking: 'Verifică disponibilitatea',
+            footer_link_wedding_london: 'Nuntă Londra',
+            footer_link_dj_london: 'DJ Londra',
+            footer_link_singer_london: 'Solistă',
+            footer_link_christening_uk: 'Botez UK',
+            footer_link_mc_london: 'MC',
             footer_link_privacy: 'Confidențialitate',
             footer_link_cookies: 'Cookie-uri',
             footer_category: 'Servicii pentru nunți',
@@ -524,9 +543,15 @@
             faq_a3_after: '.',
             faq_a3: 'Yes. Integrated team DJ Kat, Diana Onofrei and Iulian Arama. Wedding package: katteamevents.com/nunta-romaneasca-londra/.',
             faq_q4: 'Do you offer a Romanian MC for weddings and baptisms?',
-            faq_a4: 'Yes. Iulian Arama is the team\'s Master of Ceremonies. He coordinates key moments, engages guests naturally and keeps the celebration running smoothly.',
+            faq_a4_before: 'Yes. Iulian Arama is the team\'s Master of Ceremonies. See ',
+            faq_a4_link: 'Romanian MC in London',
+            faq_a4_after: ' for how he works within the coordinated KAT Team Events package.',
+            faq_a4: 'Yes. Iulian Arama is the team MC. Details on the Romanian MC in London page.',
             faq_q5: 'What music services are available for Romanian baptisms in the UK?',
-            faq_a5: 'For Romanian baptisms in the UK we provide DJ, live vocals, MC and, where needed, professional sound and lighting. Details are agreed on WhatsApp, based on the venue and programme.',
+            faq_a5_before: 'For Romanian baptisms in the UK we provide DJ, live vocals, MC and professional sound and lighting where needed. See ',
+            faq_a5_link: 'Romanian christening entertainment in the UK',
+            faq_a5_after: '; details are agreed on WhatsApp based on venue and programme.',
+            faq_a5: 'Romanian baptisms in the UK: DJ, live vocals, MC, sound and lighting. Dedicated christening page on the site.',
             faq_q6: 'Does KAT Team Events offer a live band?',
             faq_a6: 'We are not a traditional orchestra or live band. We are an entertainment team: DJ, live vocalist and MC. Instrumentalists (saxophone, piano, violin) can be added on request.',
             faq_q7: 'How do we book Kat Team Events for our wedding or baptism date?',
@@ -583,6 +608,11 @@
             footer_link_services: 'Services',
             footer_link_faq: 'FAQ',
             footer_link_booking: 'Check availability',
+            footer_link_wedding_london: 'London wedding',
+            footer_link_dj_london: 'DJ London',
+            footer_link_singer_london: 'Singer',
+            footer_link_christening_uk: 'Christening UK',
+            footer_link_mc_london: 'MC',
             footer_link_privacy: 'Privacy',
             footer_link_cookies: 'Cookies',
             footer_category: 'Wedding service',
@@ -747,9 +777,16 @@
         setMetaTag('geo.placename', 'London');
         setOpenGraph(lang);
         setTwitterMeta(lang);
-        setSchema(lang);
-        setWebsiteSchema(lang);
-        setFaqSchema(lang);
+    }
+
+    function applyServiceHrefs(lang) {
+        document.querySelectorAll('[data-i18n-href]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n-href');
+            var map = SERVICE_HREFS[key];
+            if (map && map[lang]) {
+                el.setAttribute('href', map[lang]);
+            }
+        });
     }
 
     function applyLanguage(lang) {
@@ -796,6 +833,8 @@
         document.querySelectorAll('[data-lang]').forEach(function (btn) {
             btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
         });
+
+        applyServiceHrefs(lang);
 
         try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
         try { document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: lang } })); } catch (e) {}

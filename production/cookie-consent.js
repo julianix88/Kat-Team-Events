@@ -214,7 +214,11 @@
     function resolveAssetPath(file) {
         var path = window.location.pathname || '/';
         if (path.indexOf('/dj-roman-londra') === 0 || path.indexOf('/nunta-romaneasca-londra') === 0 ||
-            path.indexOf('/solista-romana-londra') === 0 || path.indexOf('/politica-') === 0) {
+            path.indexOf('/solista-romana-londra') === 0 || path.indexOf('/botez-romanesc-uk') === 0 ||
+            path.indexOf('/mc-roman-londra') === 0 || path.indexOf('/romanian-wedding-london') === 0 ||
+            path.indexOf('/romanian-dj-london') === 0 || path.indexOf('/romanian-singer-london') === 0 ||
+            path.indexOf('/romanian-christening-uk') === 0 || path.indexOf('/romanian-mc-london') === 0 ||
+            path.indexOf('/politica-') === 0) {
             return '/' + file;
         }
         return file;

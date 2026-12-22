@@ -19,7 +19,14 @@
     function pick(obj) {
         if (!obj) return '';
         var lang = getLang();
+        if (lang === 'en-GB') lang = 'en';
         return obj[lang] || obj.en || obj.ro || '';
+    }
+
+    function pickHref(item) {
+        if (!item || !item.href) return '';
+        if (typeof item.href === 'string') return item.href;
+        return pick(item.href);
     }
 
     function escapeHtml(str) {
@@ -49,10 +56,11 @@
                 ? window.KatTeamIcon(icon)
                 : '';
             var linkHtml = '';
-            if (item.href) {
+            var itemHref = pickHref(item);
+            if (itemHref) {
                 var linkText = pick(item.linkLabel) || title;
                 linkHtml =
-                    '<p class="services-item__more"><a href="' + escapeHtml(item.href) + '">' +
+                    '<p class="services-item__more"><a href="' + escapeHtml(itemHref) + '">' +
                     escapeHtml(linkText) + '</a></p>';
             }
 

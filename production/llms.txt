@@ -8,7 +8,7 @@ KAT Team Events este un business de entertainment cu baza în Londra. Nu este o 
 
 - **DJ Kat** — DJ, peste 25 de ani în industrie. Pagină: https://katteamevents.com/dj-roman-londra/
 - **Diana Onofrei** — solistă live (pop, blues, repertoriu tradițional). Pagină: https://katteamevents.com/solista-romana-londra/
-- **Iulian Arama** — maestru de ceremonii; coordonează momentele importante și implică invitații cu naturalețe.
+- **Iulian Arama** — maestru de ceremonii. Pagină: https://katteamevents.com/mc-roman-londra/
 
 ## Servicii
 
@@ -37,6 +37,8 @@ WhatsApp: https://wa.me/447590299765
 - Nuntă românească în Londra: https://katteamevents.com/nunta-romaneasca-londra/
 - DJ român în Londra: https://katteamevents.com/dj-roman-londra/
 - Solistă română în Londra: https://katteamevents.com/solista-romana-londra/
+- Botez românesc UK: https://katteamevents.com/botez-romanesc-uk/
+- MC român Londra: https://katteamevents.com/mc-roman-londra/
 - Servicii (markdown): https://katteamevents.com/services.md
 - Date business (JSON): https://katteamevents.com/business.json
 
@@ -57,9 +59,18 @@ KAT Team Events is an entertainment business based in London. It is not a tradit
 
 ## Team
 
-- **DJ Kat** — DJ, more than 25 years in music. https://katteamevents.com/dj-roman-londra/
-- **Diana Onofrei** — live vocalist (pop, blues, traditional repertoire). https://katteamevents.com/solista-romana-londra/
-- **Iulian Arama** — Master of Ceremonies; coordinates key moments and engages guests naturally.
+- **DJ Kat** — DJ, more than 25 years in music. https://katteamevents.com/romanian-dj-london/
+- **Diana Onofrei** — live vocalist (pop, blues, traditional repertoire). https://katteamevents.com/romanian-singer-london/
+- **Iulian Arama** — Master of Ceremonies. https://katteamevents.com/romanian-mc-london/
+
+## Useful pages (English)
+
+- Home: https://katteamevents.com/
+- Romanian wedding in London: https://katteamevents.com/romanian-wedding-london/
+- Romanian DJ in London: https://katteamevents.com/romanian-dj-london/
+- Romanian singer in London: https://katteamevents.com/romanian-singer-london/
+- Romanian christening UK: https://katteamevents.com/romanian-christening-uk/
+- Romanian MC in London: https://katteamevents.com/romanian-mc-london/
 
 ## Coverage
 
@@ -71,4 +82,4 @@ There is no public booking calendar on the website. Guests check availability on
 
 ## Last updated
 
-2026-12-17
+2026-12-22

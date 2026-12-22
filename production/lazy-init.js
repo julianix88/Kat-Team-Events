@@ -89,8 +89,8 @@
             'faq-accordion.js?v=20261219faqinit'
         ]);
         whenNear(document.getElementById('offer'), 'offer', [
-            'services-data.js?v=20261219rohome',
-            'services.js?v=20261219perf2'
+            'services-data.js?v=20261222batch3',
+            'services.js?v=20261222batch3'
         ]);
 
     }

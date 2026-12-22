@@ -9,7 +9,7 @@
   "team": [
     { "name": "DJ Kat", "role": "DJ", "url": "https://katteamevents.com/dj-roman-londra/" },
     { "name": "Diana Onofrei", "role": "Live vocalist", "url": "https://katteamevents.com/solista-romana-londra/" },
-    { "name": "Iulian Arama", "role": "MC", "url": "https://katteamevents.com/" }
+    { "name": "Iulian Arama", "role": "MC", "url": "https://katteamevents.com/mc-roman-londra/" }
   ],
   "enquiry": {
     "method": "WhatsApp or phone",
@@ -38,9 +38,16 @@
   "pages": [
     "https://katteamevents.com/",
     "https://katteamevents.com/nunta-romaneasca-londra/",
+    "https://katteamevents.com/romanian-wedding-london/",
     "https://katteamevents.com/dj-roman-londra/",
-    "https://katteamevents.com/solista-romana-londra/"
+    "https://katteamevents.com/romanian-dj-london/",
+    "https://katteamevents.com/solista-romana-londra/",
+    "https://katteamevents.com/romanian-singer-london/",
+    "https://katteamevents.com/botez-romanesc-uk/",
+    "https://katteamevents.com/romanian-christening-uk/",
+    "https://katteamevents.com/mc-roman-londra/",
+    "https://katteamevents.com/romanian-mc-london/"
   ],
   "googleSearchConsoleVerified": true,
-  "lastUpdated": "2026-12-17"
+  "lastUpdated": "2026-12-22"
 }
