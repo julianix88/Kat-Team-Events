@@ -52,7 +52,7 @@
         btn.setAttribute('title', on ? labels.on : labels.off);
     }
 
-    function setEnabled(on, skipStore) {
+    function setEnabled(on, skipStore, userGesture) {
         enabled = !!on;
         if (!skipStore) {
             try { localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off'); } catch (e) {}
@@ -60,7 +60,9 @@
         applyToAudioElements(enabled);
         updateButton(document.getElementById('soundToggle'));
         try {
-            document.dispatchEvent(new CustomEvent('soundchange', { detail: { enabled: enabled } }));
+            document.dispatchEvent(new CustomEvent('soundchange', {
+                detail: { enabled: enabled, userGesture: !!userGesture }
+            }));
         } catch (e) {}
     }
 
@@ -102,7 +104,7 @@
 
         setEnabled(enabled, true);
         btn.addEventListener('click', function () {
-            setEnabled(!enabled);
+            setEnabled(!enabled, false, true);
         });
 
         document.addEventListener('languagechange', function () {

@@ -56,7 +56,9 @@
 
     function fadeInAndPlay(audio, options) {
         options = options || {};
-        if (window.KatTeamSound && !window.KatTeamSound.isEnabled()) return;
+        if (window.KatTeamSound && !window.KatTeamSound.isEnabled()) {
+            return Promise.resolve({ status: 'disabled' });
+        }
 
         var targetVol = clampVolume(options.volume != null ? options.volume : getTargetVolume(audio));
         audio.dataset.fadeTargetVolume = String(targetVol);
@@ -69,11 +71,33 @@
         }
 
         var playPromise = audio.play();
-        if (playPromise && playPromise.catch) {
-            playPromise.catch(function () {});
+        if (!playPromise || !playPromise.then) {
+            fadeAudio(audio, targetVol, {
+                duration: options.duration,
+                onComplete: options.onComplete
+            });
+            return Promise.resolve({ status: 'started' });
         }
 
-        fadeAudio(audio, targetVol, { duration: options.duration });
+        return playPromise
+            .then(function () {
+                fadeAudio(audio, targetVol, {
+                    duration: options.duration,
+                    onComplete: options.onComplete
+                });
+                return { status: 'started' };
+            })
+            .catch(function (err) {
+                try {
+                    audio.pause();
+                } catch (e) {}
+                try {
+                    audio.currentTime = 0;
+                } catch (e2) {}
+                audio.volume = clampVolume(getTargetVolume(audio));
+                if (options.onBlocked) options.onBlocked(err);
+                return { status: 'blocked', error: err };
+            });
     }
 
     function fadeOutAndPause(audio, options) {
