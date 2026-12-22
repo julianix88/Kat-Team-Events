@@ -48,6 +48,32 @@
         return 'link';
     }
 
+    function linkLocationFromElement(link) {
+        if (link.closest('.trust-strip')) return 'trust_strip';
+        if (link.classList.contains('wa-fab')) return 'wa_fab';
+        if (link.closest('#reviews')) return 'reviews_section';
+        if (link.closest('#schedule')) return 'schedule_section';
+        if (link.closest('#contact')) return 'contact_section';
+        if (link.closest('header')) return 'header';
+        if (link.closest('footer')) return 'footer';
+        if (link.closest('.hero')) return 'hero';
+        return 'page';
+    }
+
+    function isGoogleReviewHref(href) {
+        return href.indexOf('g.page/') !== -1 || href.indexOf('writereview') !== -1;
+    }
+
+    function isFacebookReviewHref(href) {
+        return href.indexOf('facebook.com') !== -1 && href.indexOf('review') !== -1;
+    }
+
+    function reviewLinkTypeFromHref(href) {
+        if (isGoogleReviewHref(href)) return 'google';
+        if (isFacebookReviewHref(href)) return 'facebook';
+        return 'other';
+    }
+
     function onDocumentClick(e) {
         if (!trackingEnabled || !consentAllows()) return;
 
@@ -55,16 +81,71 @@
         if (!link) return;
 
         var href = link.getAttribute('href') || '';
+        var hrefLower = href.toLowerCase();
+        var linkLocation = linkLocationFromElement(link);
+
+        if (link.closest('.trust-strip')) {
+            if (href === '#reviews' || hrefLower === '#reviews') {
+                track('trust_strip_click', {
+                    link_location: 'trust_strip',
+                    link_type: 'reviews_anchor',
+                    link_url: href
+                });
+                return;
+            }
+            if (isGoogleReviewHref(hrefLower)) {
+                track('review_link_click', {
+                    link_location: 'trust_strip',
+                    link_type: 'google',
+                    link_url: href
+                });
+                return;
+            }
+            if (isFacebookReviewHref(hrefLower)) {
+                track('review_link_click', {
+                    link_location: 'trust_strip',
+                    link_type: 'facebook',
+                    link_url: href
+                });
+                return;
+            }
+            track('trust_strip_click', {
+                link_location: 'trust_strip',
+                link_type: 'other',
+                link_url: href
+            });
+            return;
+        }
+
+        if (hrefLower.indexOf('wa.me') !== -1 || hrefLower.indexOf('whatsapp') !== -1) {
+            track('whatsapp_click', {
+                link_location: linkLocation,
+                link_url: href
+            });
+            return;
+        }
+
         if (
-            href.indexOf('wa.me') !== -1 ||
-            href.indexOf('mailto:') === 0 ||
-            href.indexOf('tel:') === 0 ||
-            link.classList.contains('contact-item') ||
-            link.classList.contains('wa-fab') ||
-            link.classList.contains('reviews-cta__btn')
+            link.classList.contains('reviews-cta__btn') ||
+            isGoogleReviewHref(hrefLower) ||
+            isFacebookReviewHref(hrefLower)
+        ) {
+            track('review_link_click', {
+                link_location: linkLocation,
+                link_type: reviewLinkTypeFromHref(hrefLower),
+                link_url: href
+            });
+            return;
+        }
+
+        if (
+            hrefLower.indexOf('mailto:') === 0 ||
+            hrefLower.indexOf('tel:') === 0 ||
+            link.classList.contains('contact-item')
         ) {
             track('contact_click', {
                 method: contactMethodFromLink(link),
+                link_location: linkLocation,
                 link_url: href,
                 link_text: (link.textContent || '').trim().slice(0, 80)
             });

@@ -191,7 +191,7 @@
         if (existing) return;
 
         var s = document.createElement('script');
-        s.src = resolveAssetPath('analytics.js?v=20261219consent2');
+        s.src = resolveAssetPath('analytics.js?v=20261222batch2');
         s.defer = true;
         s.setAttribute(ANALYTICS_SCRIPT_ATTR, '1');
         s.onload = function () {

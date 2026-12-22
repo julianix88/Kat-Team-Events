@@ -4,6 +4,7 @@
     var STORAGE_KEY = 'kat-team-lang';
     var SITE_URL = 'https://katteamevents.com/';
     var SITE_IMAGE = SITE_URL + 'images/Logo.png';
+    var SOCIAL_SHARE_IMAGE = SITE_URL + 'images/opt/social-share-1200x630.webp';
 
     var SCHEMA_PHONE = '+447590299765';
     var SCHEMA_PHONE_DISPLAY = '+44 7590 299765';
@@ -91,6 +92,11 @@
             hero_cta_watch: 'VEZI SHOW-UL',
             hero_scroll_aria: 'Descoperă mai mult',
             hero_scroll_label: 'Scroll',
+            trust_strip_aria: 'Recenzii și recomandări',
+            trust_strip_label: 'Recomandări de la clienți',
+            trust_strip_google: 'Recenzie Google',
+            trust_strip_facebook: 'Recenzii Facebook',
+            trust_strip_reviews: 'Citește recomandările',
             why_eyebrow: 'DE CE KAT?',
             why_title_1: 'Mai mult decât muzică.',
             why_title_2: 'O experiență.',
@@ -323,7 +329,7 @@
             keywords: 'echipă entertainment Londra, entertainment românesc UK, DJ român Londra, solistă română Londra, MC român Londra, nuntă românească Londra, KAT Team Events',
             schemaBusinessDescription: 'Echipă de entertainment pentru românii din Londra și UK: DJ Kat, solistă Diana Onofrei, MC Iulian Arama, sunet și lumină. Nunți, botezuri și evenimente, cu acoperire și în România.',
             schemaWebsiteDescription: 'Echipă de entertainment pentru românii din Londra și UK — DJ, solistă live și MC pentru nunți și evenimente.',
-            ogImageAlt: 'Kat Team Events — logo'
+            ogImageAlt: 'Kat Team Events — moment de dans la un eveniment'
         },
         en: {
             skip: 'Skip to main content',
@@ -350,6 +356,11 @@
             hero_cta_watch: 'WATCH THE SHOW',
             hero_scroll_aria: 'Discover more',
             hero_scroll_label: 'Scroll',
+            trust_strip_aria: 'Reviews and recommendations',
+            trust_strip_label: 'Client recommendations',
+            trust_strip_google: 'Google review',
+            trust_strip_facebook: 'Facebook reviews',
+            trust_strip_reviews: 'Read recommendations',
             why_eyebrow: 'WHY KAT?',
             why_title_1: 'More than music.',
             why_title_2: 'An experience.',
@@ -582,7 +593,7 @@
             keywords: 'Romanian entertainment team London, Romanian events UK, Romanian DJ London, Romanian singer London, Romanian MC London, Romanian wedding London, KAT Team Events',
             schemaBusinessDescription: 'Entertainment team for Romanians in London and the UK: DJ Kat, live singer Diana Onofrei, MC Iulian Arama, sound and lighting. Weddings, baptisms and events, with coverage in Romania too.',
             schemaWebsiteDescription: 'Entertainment team for Romanians in London and the UK — DJ, live vocals and MC for weddings and events.',
-            ogImageAlt: 'Kat Team Events — logo'
+            ogImageAlt: 'Kat Team Events — dance floor moment at an event'
         }
     };
 
@@ -618,11 +629,21 @@
         setOgMeta('og:url', SITE_URL);
         setOgMeta('og:title', t.title);
         setOgMeta('og:description', t.description);
-        setOgMeta('og:image', SITE_IMAGE);
-        setOgMeta('og:image:alt', t.ogImageAlt || 'Kat Team Events — logo');
+        setOgMeta('og:image', SOCIAL_SHARE_IMAGE);
+        setOgMeta('og:image:width', '1200');
+        setOgMeta('og:image:height', '630');
+        setOgMeta('og:image:alt', t.ogImageAlt || 'Kat Team Events');
         setOgMeta('og:locale', lang === 'ro' ? 'ro_RO' : 'en_GB');
         var canonical = document.getElementById('canonicalLink');
         if (canonical) canonical.setAttribute('href', SITE_URL);
+    }
+
+    function setTwitterMeta(lang) {
+        var t = T[lang];
+        if (!t) return;
+        setMetaTag('twitter:title', t.title);
+        setMetaTag('twitter:description', t.description);
+        setMetaTag('twitter:image', SOCIAL_SHARE_IMAGE);
     }
 
     function setSchema(lang) {
@@ -725,6 +746,7 @@
         setMetaTag('geo.region', 'GB');
         setMetaTag('geo.placename', 'London');
         setOpenGraph(lang);
+        setTwitterMeta(lang);
         setSchema(lang);
         setWebsiteSchema(lang);
         setFaqSchema(lang);
