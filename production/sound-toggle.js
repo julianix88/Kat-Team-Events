@@ -25,7 +25,7 @@
     }
 
     function getLang() {
-        return document.documentElement.lang === 'en' ? 'en' : 'ro';
+        return /^en\b/i.test(String(document.documentElement.lang || '')) ? 'en' : 'ro';
     }
 
     function applyToAudioElements(on) {

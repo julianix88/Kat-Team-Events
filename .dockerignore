@@ -16,6 +16,7 @@ production/deploy-logs/
 production/mobile-ux-captures/
 production/media-performance-audit.txt
 production/parking-page.shtml
+production/DEPLOY.md
 production/nc_assets/
 
 # Gallery JPEG masters (site uses thumbs/ + medium/ WebP only)

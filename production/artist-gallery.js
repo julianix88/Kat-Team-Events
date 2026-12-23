@@ -18,7 +18,8 @@
     var expandedVideoLoadedSrcs = Object.create(null);
 
     function getLang() {
-        return document.documentElement.getAttribute('lang') || 'en';
+        var lang = document.documentElement.getAttribute('lang') || 'ro';
+        return /^en\b/i.test(String(lang)) ? 'en' : 'ro';
     }
 
     function t(key) {
@@ -186,6 +187,9 @@
             expandedEl.hidden = false;
             galleryEl.setAttribute('aria-hidden', 'true');
             expandedEl.setAttribute('aria-hidden', 'false');
+            galleryEl.querySelectorAll('.artist-flip-card__trigger').forEach(function (trigger, i) {
+                trigger.setAttribute('aria-expanded', i === index ? 'true' : 'false');
+            });
             isAnimating = false;
             var backBtn = expandedEl.querySelector('.artist-expanded__back');
             if (backBtn) backBtn.focus();
@@ -217,6 +221,9 @@
         galleryEl.querySelectorAll('.artist-flip-card').forEach(function (card) {
             card.classList.remove('artist-flip-card--flipped', 'artist-flip-card--fading');
         });
+        galleryEl.querySelectorAll('.artist-flip-card__trigger').forEach(function (trigger) {
+            trigger.setAttribute('aria-expanded', 'false');
+        });
 
         var firstCard = galleryEl.querySelector('.artist-flip-card__trigger');
         if (firstCard) firstCard.focus();
@@ -228,6 +235,9 @@
         if (next < 0 || next >= members.length) return;
         populateExpanded(next);
         currentIndex = next;
+        galleryEl.querySelectorAll('.artist-flip-card__trigger').forEach(function (trigger, i) {
+            trigger.setAttribute('aria-expanded', i === next ? 'true' : 'false');
+        });
     }
 
     function init() {
@@ -283,6 +293,11 @@
 
     document.addEventListener('languagechange', function () {
         renderGallery();
-        if (currentIndex >= 0) populateExpanded(currentIndex);
+        if (currentIndex >= 0) {
+            populateExpanded(currentIndex);
+            galleryEl.querySelectorAll('.artist-flip-card__trigger').forEach(function (trigger, i) {
+                trigger.setAttribute('aria-expanded', i === currentIndex ? 'true' : 'false');
+            });
+        }
     });
 })();

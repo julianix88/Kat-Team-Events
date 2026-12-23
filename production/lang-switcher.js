@@ -93,7 +93,7 @@
             mobile_cta: 'Rezervă',
             mobile_call: 'Sună',
             mobile_call_aria: 'Sună pe WhatsApp',
-            wa_fab_aria: 'Contact KAT Team on WhatsApp',
+            wa_fab_aria: 'Contactează-ne pe WhatsApp',
             hero_h1: 'Bine ați venit în lumea Kat Team Events!',
             hero_meta: 'DJ · Solistă · MC · Nuntă & Botez · România & Anglia',
             hero_tagline: 'Transformăm fiecare eveniment într-o experiență memorabilă.',
@@ -796,7 +796,7 @@
     function applyLanguage(lang) {
         if (!T[lang]) lang = 'ro';
         var t = T[lang];
-        document.documentElement.lang = lang;
+        document.documentElement.lang = lang === 'en' ? 'en-GB' : 'ro';
         setMeta(lang);
 
         document.querySelectorAll('[data-i18n]').forEach(function (el) {

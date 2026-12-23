@@ -35,7 +35,7 @@
 
     function getLang() {
         var lang = document.documentElement.getAttribute('lang') || 'ro';
-        return lang === 'en' ? 'en' : 'ro';
+        return /^en\b/i.test(String(lang || '')) ? 'en' : 'ro';
     }
 
     function waEnquiryUrl() {

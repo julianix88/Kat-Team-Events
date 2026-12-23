@@ -4,7 +4,8 @@
     var FB_REVIEWS_URL = 'https://www.facebook.com/kat.team.events/reviews';
 
     function getLang() {
-        return document.documentElement.getAttribute('lang') || 'ro';
+        var lang = document.documentElement.getAttribute('lang') || 'ro';
+        return /^en\b/i.test(String(lang)) ? 'en' : 'ro';
     }
 
     function t(key) {

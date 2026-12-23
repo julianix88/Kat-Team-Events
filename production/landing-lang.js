@@ -93,6 +93,9 @@
 
         applyLandingFooterLang(displayLang);
         syncLandingLangControls(displayLang);
+        try {
+            document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: displayLang } }));
+        } catch (err) {}
 
         var roBtn = document.querySelector('.lang-switcher [data-lang="ro"]');
         var enBtn = document.querySelector('.lang-switcher [data-lang="en"]');

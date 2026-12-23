@@ -10,12 +10,12 @@
     function getLang() {
         var lang = 'ro';
         try { lang = localStorage.getItem(LANG_KEY) || document.documentElement.lang || 'ro'; } catch (e) {}
-        return lang === 'en' ? 'en' : 'ro';
+        return /^en\b/i.test(String(lang || '')) ? 'en' : 'ro';
     }
 
     function applyLang(lang) {
         if (lang !== 'en') lang = 'ro';
-        document.documentElement.lang = lang;
+        document.documentElement.lang = lang === 'en' ? 'en-GB' : 'ro';
         document.querySelectorAll('[data-legal-lang-panel]').forEach(function (panel) {
             var show = panel.getAttribute('data-legal-lang-panel') === lang;
             panel.hidden = !show;

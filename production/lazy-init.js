@@ -75,15 +75,15 @@
         ]);
         whenNear(document.getElementById('artists'), 'artists', [
             'meet-team-data.js?v=20261219perf3',
-            'artist-gallery.js?v=20261217video'
+            'artist-gallery.js?v=20261223final1'
         ]);
         whenNear(document.getElementById('gallery'), 'gallery', [
             'gallery-data.js?v=20261219perf3',
-            'gallery-editorial.js?v=20261217m2'
+            'gallery-editorial.js?v=20261223final3'
         ]);
         whenNear(document.getElementById('reviews'), 'reviews', [
             'reviews-data.js?v=20260713',
-            'reviews-display.js?v=20261219perf2'
+            'reviews-display.js?v=20261223final1'
         ]);
         whenNear(document.getElementById('faq'), 'faq', [
             'faq-accordion.js?v=20261219faqinit'

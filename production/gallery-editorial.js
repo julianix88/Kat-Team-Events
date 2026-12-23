@@ -2,7 +2,8 @@
     'use strict';
 
     function getLang() {
-        return document.documentElement.getAttribute('lang') || 'en';
+        var lang = document.documentElement.getAttribute('lang') || 'ro';
+        return /^en\b/i.test(String(lang)) ? 'en' : 'ro';
     }
 
     function pick(obj) {
@@ -68,6 +69,13 @@
         var currentIndex = 0;
         var touchStartX = 0;
         var touchDeltaX = 0;
+        var lastTrigger = null;
+
+        function dialogFocusables() {
+            return [btnClose, btnPrev, btnNext].filter(function (el) {
+                return el && !el.disabled;
+            });
+        }
 
         function items() {
             return getItems();
@@ -91,6 +99,7 @@
             var list = items();
             if (!list.length) return;
             currentIndex = Math.max(0, Math.min(index, list.length - 1));
+            lastTrigger = document.activeElement;
             updateLightbox();
             root.classList.add('is-open');
             root.setAttribute('aria-hidden', 'false');
@@ -108,6 +117,10 @@
             }
             document.body.style.overflow = '';
             document.body.classList.remove('gallery-lightbox-open');
+            if (lastTrigger && typeof lastTrigger.focus === 'function') {
+                try { lastTrigger.focus(); } catch (err) { /* ignore */ }
+            }
+            lastTrigger = null;
         }
 
         function goNext() {
@@ -163,6 +176,21 @@
             } else if (e.key === 'ArrowLeft') {
                 e.preventDefault();
                 goPrev();
+            } else if (e.key === 'Tab') {
+                var nodes = dialogFocusables();
+                if (!nodes.length) return;
+                var first = nodes[0];
+                var last = nodes[nodes.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                } else if (nodes.indexOf(document.activeElement) === -1) {
+                    e.preventDefault();
+                    first.focus();
+                }
             }
         });
 

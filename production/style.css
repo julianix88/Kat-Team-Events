@@ -6024,6 +6024,24 @@ body.cookie-banner-open {
     line-height: 1.6;
     color: rgba(240, 235, 227, 0.9);
 }
+.legal-block a {
+    color: var(--gold-light);
+    text-decoration: underline;
+    text-decoration-color: rgba(224, 188, 74, 0.55);
+    text-underline-offset: 0.15em;
+}
+.legal-block a:visited {
+    color: var(--gold-light);
+}
+.legal-block a:hover {
+    color: var(--gold);
+    text-decoration-color: rgba(201, 162, 39, 0.85);
+}
+.legal-block a:focus-visible {
+    color: var(--gold-light);
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
 .legal-meta {
     font-size: 0.85rem;
     color: rgba(240, 235, 227, 0.65);

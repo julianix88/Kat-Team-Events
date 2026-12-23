@@ -65,9 +65,12 @@
     ensureGtagConsentStub();
 
     function getLang() {
-        var lang = 'ro';
-        try { lang = localStorage.getItem(LANG_KEY) || document.documentElement.lang || 'ro'; } catch (e) {}
-        return lang === 'en' ? 'en' : 'ro';
+        var htmlLang = document.documentElement.lang || 'ro';
+        var stored = '';
+        try { stored = localStorage.getItem(LANG_KEY) || ''; } catch (e) {}
+        var isFixedLanding = !!document.querySelector('script[src*="landing-lang"]');
+        var lang = isFixedLanding ? (htmlLang || stored || 'ro') : (stored || htmlLang || 'ro');
+        return /^en\b/i.test(String(lang || '')) ? 'en' : 'ro';
     }
 
     function strings() {
