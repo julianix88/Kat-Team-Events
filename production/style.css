@@ -789,12 +789,20 @@ body {
     justify-content: center;
     margin: 0 0 1rem;
     color: rgba(201, 162, 39, 0.42);
-    opacity: 0;
-    animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    opacity: 1;
 }
 .hero-deco__mark {
     width: 2.4rem;
     height: 2.4rem;
+    transform: scale(1) rotate(0deg);
+    transform-origin: 50% 50%;
+    filter: drop-shadow(0 0 10px rgba(201, 162, 39, 0.18));
+    animation: heroDiamondReveal 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero-deco__mark--settled {
+    animation: none;
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
     filter: drop-shadow(0 0 10px rgba(201, 162, 39, 0.18));
 }
 
@@ -970,6 +978,31 @@ body {
         transform: translateY(0);
     }
 }
+@keyframes heroDiamondReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.84) rotate(-16deg);
+        filter: drop-shadow(0 0 4px rgba(201, 162, 39, 0.08));
+    }
+    16% {
+        opacity: 0.5;
+        transform: scale(0.92) rotate(-7deg);
+    }
+    38% {
+        opacity: 1;
+        transform: scale(1.05) rotate(5deg);
+        filter: drop-shadow(0 0 16px rgba(201, 162, 39, 0.38));
+    }
+    58% {
+        transform: scale(0.98) rotate(-2deg);
+        filter: drop-shadow(0 0 13px rgba(201, 162, 39, 0.26));
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 10px rgba(201, 162, 39, 0.18));
+    }
+}
 @keyframes heroScrollBounce {
     0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.55; }
     50% { transform: rotate(45deg) translateY(6px); opacity: 1; }
@@ -1045,7 +1078,13 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-deco,
+    .hero-deco__mark,
+    .hero-deco__mark--settled {
+        animation: none;
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 10px rgba(201, 162, 39, 0.18));
+    }
     .hero-title__brand,
     .hero-title__service,
     .hero-tagline,
@@ -5042,9 +5081,6 @@ body.gallery-lightbox-open .reviews-fab {
             width: 114%;
             object-position: 50% 38%;
         }
-        .hero .hero-content {
-            padding-top: min(42vh, 20rem);
-        }
         .hero-title__service {
             font-size: 0.9rem;
         }
@@ -5360,13 +5396,19 @@ body.gallery-lightbox-open .reviews-fab {
         filter: blur(0.2px);
     }
 
-    /* Hero — content in lower third; faces visible in upper/mid frame */
+    /* Hero — upper-centre stack on mobile (tall copy block; avoid geometric vertical center) */
     .hero .hero-content {
         justify-content: flex-start;
         align-items: center;
         text-align: center;
-        padding: min(44vh, 21.5rem) clamp(1.12rem, 4.8vw, 1.45rem) calc(4.1rem + env(safe-area-inset-bottom, 0px));
+        min-height: calc(100dvh - var(--header-offset));
+        min-height: calc(100svh - var(--header-offset));
+        padding:
+            clamp(0.25rem, 2.8svh, 1.05rem)
+            clamp(1.12rem, 4.8vw, 1.45rem)
+            calc(3.1rem + env(safe-area-inset-bottom, 0px));
         box-sizing: border-box;
+        transform: none;
     }
     .hero-copy {
         display: flex;
@@ -5412,8 +5454,8 @@ body.gallery-lightbox-open .reviews-fab {
     }
     .hero-services {
         font-size: 0.64rem;
-        letter-spacing: 0.22em;
-        margin: 1.15rem auto 1.35rem;
+        letter-spacing: 0.2em;
+        margin: 0.95rem auto 1.05rem;
         width: 100%;
         text-align: center;
     }
@@ -5431,11 +5473,45 @@ body.gallery-lightbox-open .reviews-fab {
         justify-content: center;
     }
     .hero-scroll-cue {
-        bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+        bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
     }
     .hero-deco__mark {
         width: 2rem;
         height: 2rem;
+    }
+    .hero-sound-activate {
+        display: none !important;
+    }
+
+    @media (max-height: 740px) {
+        .hero .hero-content {
+            padding-top: clamp(0.15rem, 1.5svh, 0.65rem);
+            padding-bottom: calc(2.85rem + env(safe-area-inset-bottom, 0px));
+        }
+        .hero-deco {
+            margin-bottom: 0.45rem;
+        }
+        .hero-title {
+            margin-bottom: 0.55rem;
+        }
+        .hero-title__service {
+            margin-top: 0.5rem;
+            line-height: 1.42;
+        }
+        .hero-tagline {
+            margin-top: 0.55rem;
+            line-height: 1.46;
+        }
+        .hero-services {
+            margin: 0.7rem auto 0.85rem;
+            letter-spacing: 0.16em;
+        }
+        .hero-actions {
+            gap: 0.58rem;
+        }
+        .hero-btn {
+            min-height: 2.8rem;
+        }
     }
 
     @media (max-width: 430px) {

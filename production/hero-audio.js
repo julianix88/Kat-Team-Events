@@ -60,17 +60,18 @@
     }
 
     function showActivatePrompt() {
-        if (!activateBtn || !soundAllowed()) return;
-        if (playbackConfirmed && audio && !audio.paused) return;
-        playbackConfirmed = false;
+        /* No hero overlay — header sound toggle is the only activation UI. */
+        if (!soundAllowed()) {
+            hideActivatePrompt();
+            return;
+        }
+        if (playbackConfirmed && audio && !audio.paused) {
+            hideActivatePrompt();
+            return;
+        }
         autoplayBlocked = true;
-        activateBtn.removeAttribute('hidden');
-        activateBtn.setAttribute('aria-hidden', 'false');
-        requestAnimationFrame(function () {
-            if (!activateBtn || !autoplayBlocked || !soundAllowed()) return;
-            if (playbackConfirmed && audio && !audio.paused) return;
-            activateBtn.classList.add('is-visible');
-        });
+        playbackConfirmed = false;
+        hideActivatePrompt();
     }
 
     function confirmPlayback() {
@@ -79,6 +80,11 @@
         autoplayBlocked = false;
         hideActivatePrompt();
         return true;
+    }
+
+    function clearPlaybackConfirmed() {
+        playbackConfirmed = false;
+        hideActivatePrompt();
     }
 
     function attemptPlayback(fromUserGesture) {
@@ -177,6 +183,16 @@
 
         audio.addEventListener('playing', function () {
             confirmPlayback();
+        });
+        audio.addEventListener('pause', function () {
+            if (audio.paused) clearPlaybackConfirmed();
+        });
+        audio.addEventListener('ended', function () {
+            clearPlaybackConfirmed();
+        });
+        audio.addEventListener('error', function () {
+            autoplayBlocked = true;
+            clearPlaybackConfirmed();
         });
 
         function tryPlay() {
