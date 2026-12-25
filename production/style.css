@@ -774,7 +774,7 @@ body {
     min-height: calc(100dvh - var(--header-offset));
     min-height: calc(100svh - var(--header-offset));
     text-align: center;
-    padding: 2rem 1.5rem 2.75rem;
+    padding: calc(2rem + 7px) 1.5rem 2.75rem;
     box-sizing: border-box;
 }
 
@@ -5404,7 +5404,7 @@ body.gallery-lightbox-open .reviews-fab {
         min-height: calc(100dvh - var(--header-offset));
         min-height: calc(100svh - var(--header-offset));
         padding:
-            clamp(0.25rem, 2.8svh, 1.05rem)
+            calc(clamp(0.25rem, 2.8svh, 1.05rem) + 7px)
             clamp(1.12rem, 4.8vw, 1.45rem)
             calc(3.1rem + env(safe-area-inset-bottom, 0px));
         box-sizing: border-box;
@@ -5485,7 +5485,7 @@ body.gallery-lightbox-open .reviews-fab {
 
     @media (max-height: 740px) {
         .hero .hero-content {
-            padding-top: clamp(0.15rem, 1.5svh, 0.65rem);
+            padding-top: calc(clamp(0.15rem, 1.5svh, 0.65rem) + 7px);
             padding-bottom: calc(2.85rem + env(safe-area-inset-bottom, 0px));
         }
         .hero-deco {
