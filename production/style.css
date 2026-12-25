@@ -805,6 +805,23 @@ body {
     transform: scale(1) rotate(0deg);
     filter: drop-shadow(0 0 10px rgba(201, 162, 39, 0.18));
 }
+.hero-deco__music {
+    display: none;
+    width: 2.7rem;
+    height: 2.7rem;
+    color: rgba(232, 200, 110, 0.95);
+    filter: drop-shadow(0 0 10px rgba(201, 162, 39, 0.28));
+    overflow: visible;
+}
+.hero-music__vinyl,
+.hero-music__mic,
+.hero-music__note {
+    transform-origin: 32px 32px;
+}
+.hero-music__draw {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+}
 
 .hero-title {
     display: flex;
@@ -1007,6 +1024,45 @@ body {
     0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.55; }
     50% { transform: rotate(45deg) translateY(6px); opacity: 1; }
 }
+@keyframes heroMusicDraw {
+    0% { stroke-dashoffset: 100; opacity: 0.15; }
+    8% { stroke-dashoffset: 0; opacity: 1; }
+    26% { stroke-dashoffset: 0; opacity: 1; }
+    33% { stroke-dashoffset: 18; opacity: 0; }
+    100% { stroke-dashoffset: 100; opacity: 0; }
+}
+@keyframes heroMusicDrawMic {
+    0%, 30% { stroke-dashoffset: 100; opacity: 0; }
+    38% { stroke-dashoffset: 0; opacity: 1; }
+    58% { stroke-dashoffset: 0; opacity: 1; }
+    65% { stroke-dashoffset: 18; opacity: 0; }
+    100% { stroke-dashoffset: 100; opacity: 0; }
+}
+@keyframes heroMusicDrawNote {
+    0%, 62% { stroke-dashoffset: 100; opacity: 0; }
+    70% { stroke-dashoffset: 0; opacity: 1; }
+    90% { stroke-dashoffset: 0; opacity: 1; }
+    97% { stroke-dashoffset: 18; opacity: 0; }
+    100% { stroke-dashoffset: 100; opacity: 0; }
+}
+@keyframes heroMusicVinyl {
+    0%, 26% { opacity: 1; transform: rotate(0deg) scale(1); }
+    8% { transform: rotate(18deg) scale(1); }
+    33% { opacity: 0; transform: rotate(42deg) scale(0.92); }
+    96% { opacity: 0; transform: rotate(0deg) scale(0.94); }
+    100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+@keyframes heroMusicMic {
+    0%, 30% { opacity: 0; transform: scale(0.92); }
+    38%, 58% { opacity: 1; transform: scale(1); }
+    65%, 100% { opacity: 0; transform: scale(0.94); }
+}
+@keyframes heroMusicNote {
+    0%, 62% { opacity: 0; transform: translateY(2px) scale(0.92); }
+    70%, 90% { opacity: 1; transform: translateY(0) scale(1); }
+    97% { opacity: 0; transform: translateY(-1px) scale(0.94); }
+    100% { opacity: 0; transform: translateY(2px) scale(0.92); }
+}
 
 .trust-strip {
     position: relative;
@@ -1084,6 +1140,27 @@ body {
         opacity: 1;
         transform: scale(1) rotate(0deg);
         filter: drop-shadow(0 0 10px rgba(201, 162, 39, 0.18));
+    }
+    .hero-deco__music,
+    .hero-music__vinyl,
+    .hero-music__mic,
+    .hero-music__note,
+    .hero-music__draw {
+        animation: none !important;
+    }
+    .hero-music__vinyl,
+    .hero-music__mic,
+    .hero-music__note {
+        opacity: 1;
+        transform: none;
+    }
+    .hero-music__mic,
+    .hero-music__note {
+        display: none;
+    }
+    .hero-music__draw {
+        stroke-dashoffset: 0;
+        opacity: 1;
     }
     .hero-title__brand,
     .hero-title__service,
@@ -5404,7 +5481,7 @@ body.gallery-lightbox-open .reviews-fab {
         min-height: calc(100dvh - var(--header-offset));
         min-height: calc(100svh - var(--header-offset));
         padding:
-            calc(clamp(0.25rem, 2.8svh, 1.05rem) + 7px)
+            calc(clamp(0.25rem, 2.8svh, 1.05rem) + 21px)
             clamp(1.12rem, 4.8vw, 1.45rem)
             calc(3.1rem + env(safe-area-inset-bottom, 0px));
         box-sizing: border-box;
@@ -5476,8 +5553,31 @@ body.gallery-lightbox-open .reviews-fab {
         bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
     }
     .hero-deco__mark {
+        display: none;
         width: 2rem;
         height: 2rem;
+        animation: none;
+    }
+    .hero-deco__music {
+        display: block;
+    }
+    .hero-music__vinyl {
+        animation: heroMusicVinyl 12s ease-in-out infinite;
+    }
+    .hero-music__mic {
+        animation: heroMusicMic 12s ease-in-out infinite;
+    }
+    .hero-music__note {
+        animation: heroMusicNote 12s ease-in-out infinite;
+    }
+    .hero-music__vinyl .hero-music__draw {
+        animation: heroMusicDraw 12s ease-in-out infinite;
+    }
+    .hero-music__mic .hero-music__draw {
+        animation: heroMusicDrawMic 12s ease-in-out infinite;
+    }
+    .hero-music__note .hero-music__draw {
+        animation: heroMusicDrawNote 12s ease-in-out infinite;
     }
     .hero-sound-activate {
         display: none !important;
@@ -5485,7 +5585,7 @@ body.gallery-lightbox-open .reviews-fab {
 
     @media (max-height: 740px) {
         .hero .hero-content {
-            padding-top: calc(clamp(0.15rem, 1.5svh, 0.65rem) + 7px);
+            padding-top: calc(clamp(0.15rem, 1.5svh, 0.65rem) + 21px);
             padding-bottom: calc(2.85rem + env(safe-area-inset-bottom, 0px));
         }
         .hero-deco {

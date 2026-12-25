@@ -25,18 +25,12 @@ KAT Team Events is an entertainment team, not a traditional live band or orchest
 ## Romanian landing pages
 
 - [Nuntă românească în Londra](https://katteamevents.com/nunta-romaneasca-londra/)
-- [DJ român în Londra](https://katteamevents.com/dj-roman-londra/)
-- [Solistă română în Londra](https://katteamevents.com/solista-romana-londra/)
 - [Botez românesc UK](https://katteamevents.com/botez-romanesc-uk/)
-- [MC român Londra](https://katteamevents.com/mc-roman-londra/)
 
 ## English landing pages
 
 - [Romanian wedding entertainment in London](https://katteamevents.com/romanian-wedding-london/)
-- [Romanian DJ in London](https://katteamevents.com/romanian-dj-london/)
-- [Romanian singer in London](https://katteamevents.com/romanian-singer-london/)
 - [Romanian christening entertainment UK](https://katteamevents.com/romanian-christening-uk/)
-- [Romanian MC in London](https://katteamevents.com/romanian-mc-london/)
 
 ## Equipment (hire or included with events)
 

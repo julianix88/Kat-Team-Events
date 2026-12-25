@@ -5,18 +5,12 @@
 
     var PAIRS = {
         '/nunta-romaneasca-londra/': '/romanian-wedding-london/',
-        '/dj-roman-londra/': '/romanian-dj-london/',
-        '/solista-romana-londra/': '/romanian-singer-london/',
-        '/botez-romanesc-uk/': '/romanian-christening-uk/',
-        '/mc-roman-londra/': '/romanian-mc-london/'
+        '/botez-romanesc-uk/': '/romanian-christening-uk/'
     };
 
     var EN_TO_RO = {
         '/romanian-wedding-london/': '/nunta-romaneasca-londra/',
-        '/romanian-dj-london/': '/dj-roman-londra/',
-        '/romanian-singer-london/': '/solista-romana-londra/',
-        '/romanian-christening-uk/': '/botez-romanesc-uk/',
-        '/romanian-mc-london/': '/mc-roman-londra/'
+        '/romanian-christening-uk/': '/botez-romanesc-uk/'
     };
 
     var FOOTER_LEGAL = {

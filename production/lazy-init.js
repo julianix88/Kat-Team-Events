@@ -89,7 +89,7 @@
             'faq-accordion.js?v=20261219faqinit'
         ]);
         whenNear(document.getElementById('offer'), 'offer', [
-            'services-data.js?v=20261222batch3',
+            'services-data.js?v=20261225gone1',
             'services.js?v=20261222batch3'
         ]);
 
